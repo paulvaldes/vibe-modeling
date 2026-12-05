@@ -2,6 +2,7 @@
 
 Format: `created_at | path | title | summary`
 
+2026-12-05-16-12-56 | plans/current/2026-12-05-16-12-56_delta-table-saw-dust-shroud.md | Delta Table Saw Dust Shroud with Magnetic 4-inch Hose Flange | Add a new multipart design that screws over the saw's 15.25 x 4.5 in side dust opening, lofts to a 4 in flanged port, splits into two glued halves for a Bambu Lab P1S, and mates magnetically with a separate hose-cuff flange.
 2026-10-18-23-59-27 | plans/current/2026-10-18-23-59-27_6u-cyberdeck-4u-control-cover.md | Add a two-piece 4U control cover to the 6U cyberdeck | Resolve legacy control interfaces and printer limits, then add a removable rail-mounted 4U panel with four logical control regions and two printable halves.
 2026-10-16-22-00-00 | plans/current/2026-10-16-22-00-00_cicero-head-gravity-joints.md | Implement gravity-seated joints for the Cicero head | Resolve a continuous neck owner, add installable head joints, and verify flat-bed outputs.
 2026-10-04-11-35-16 | plans/current/2026-10-04-11-35-16_create-6u-cyberdeck.md | Create 6u_cyberdeck 6U ten-inch-rack case (80 mm deep) | Build and correct a standalone 6U ten-inch-rack case (254 x 293.9 x 80 mm outer, 222.25 x 266.7 mm opening) with four quadrant leaves, M3 seam stations, forward side joints at Y=40 and a four-point internal rear-center bridge; physical validation and publication remain pending.

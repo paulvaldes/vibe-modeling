@@ -81,7 +81,7 @@ If the agent follows the included playbooks, it should also document what it cha
   - `parts.json` (multi-part designs): authoritative complete-build part IDs and names
   - `assembly.json` (new or modified multi-part designs): authoritative product/subassembly hierarchy, transforms, interfaces, and review views
   - `configs/rev_000N.json`: committed parameter sets
-  - Included designs: `example_box`, `helical`, `yagi`, `yagi_card`, `dtv_yagi`, `winegard_gm6000_logic_backplane`, `gigachad_xavier_void`, `cottage_pi6_plus`, `old_rca_display_baseplate`, `opi_zero_2w_carrier`, `comrade`, `cyberdeck`, `cyberdeck-2`, `6u_cyberdeck`, `micro_cyberdeck_case`, `raspberrypi5_case`, `fan_guard`, `ac_redirectors`, `solarpunk_exhaust`, `solarpunk_seed_tray`, `solarpunk_siphon_filter`
+  - Included designs: `example_box`, `helical`, `yagi`, `yagi_card`, `dtv_yagi`, `winegard_gm6000_logic_backplane`, `gigachad_xavier_void`, `cottage_pi6_plus`, `old_rca_display_baseplate`, `opi_zero_2w_carrier`, `comrade`, `cyberdeck`, `cyberdeck-2`, `6u_cyberdeck`, `micro_cyberdeck_case`, `raspberrypi5_case`, `fan_guard`, `ac_redirectors`, `delta_table_saw_dust_shroud`, `solarpunk_exhaust`, `solarpunk_seed_tray`, `solarpunk_siphon_filter`
   - [`6u_cyberdeck`](designs/6u_cyberdeck/README.md): standalone 254 x 293.9 x 80 mm four-quadrant 6U case with an internal rear-center bridge and two-piece lower-4U joystick/button cover; mutable `rev_0003` candidate. Physical coupon/calibration and slicer verification remain required before immutable publication.
   - The `solarpunk_*` designs are at mixed stages (seed_tray: scaffold, placeholder configs; siphon_filter: deferred; solarpunk_exhaust: scaffold, rev_0001 blockout built and audited); their canonical details live in `docs/solarpunk_series.md`
   - `cyberdeck-2`: fully enclosed 5U ten-inch-rack receiver (80 mm deep behind the rack) split into four printable quadrant leaves and joined by eight end-aligned M3 tongue/receiver seam stations with captive washers and hex nuts; thirty front rack holes, two internal equipment shelves, closed rear
@@ -382,4 +382,6 @@ embedded in one-off design notes:
   - Two independent rail-hung air-conditioner redirectors sharing an open 50 mm-radius quarter-turn foundation
   - Includes a straight vertical door-side guide and a bed-side guide with parametric 45-degree swept vanes
   - Includes a full-width reference mockup of the photographed AC vent, top ledge, and mounting rail
+- `designs/delta_table_saw_dust_shroud/`
+  - Two-half glued dust shroud for a Delta table saw's 15.25 x 4.5 in side opening: a screw-on saw flange lofting to a 4 in port with a 12-pocket magnetic flange, a matching magnetic hose-cuff flange, and three fit-test coupons; sized for a Bambu Lab P1S; mutable `rev_0001` candidate pending coupon prints
 - Generated artifacts are committed and pushed under `output/` and `revisions/`; source and configs remain the canonical committed record

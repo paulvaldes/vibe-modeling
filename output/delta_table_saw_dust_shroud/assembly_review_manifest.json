@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "design": "delta_table_saw_dust_shroud",
+  "primary_assembly": "dust_collection_port",
+  "view_set": "full",
+  "generated_at_utc": "2026-12-05T21:45:49.635572+00:00",
+  "config": {
+    "path": "designs/delta_table_saw_dust_shroud/configs/rev_0001.json",
+    "sha256": "07115a0d20b46090035a3f27c036ab27479189342ce3b9142a4dae71c73381ad"
+  },
+  "parts_manifest": {
+    "path": "designs/delta_table_saw_dust_shroud/parts.json",
+    "sha256": "9adba1456d3d2e09d913936eeed3246e66d5faec30156aab174a579595961598"
+  },
+  "assembly_contract": {
+    "path": "designs/delta_table_saw_dust_shroud/assembly.json",
+    "sha256": "710b6396cef08248e76fd951b56bd9d3d152dea8d8b8dc819141dbaae216f4c2"
+  },
+  "source": {
+    "path": "designs/delta_table_saw_dust_shroud/src",
+    "sha256": "ee7d0193bc8eb95769e477a465d42cab874c73708730c2315c1f4d8aec8063fa",
+    "main_scad": "designs/delta_table_saw_dust_shroud/src/main.scad"
+  },
+  "printable_build": {
+    "path": "output/delta_table_saw_dust_shroud/build_manifest.json",
+    "directory": "output/delta_table_saw_dust_shroud",
+    "sha256": "cae8e946414f6421cc69d68bf1921216ce2911f2b2980fccd391228b7bd5addf",
+    "counts": {
+      "parts": 7,
+      "stl": 7,
+      "png": 119,
+      "artifacts": 126
+    },
+    "stl_artifacts": [
+      {
+        "part_id": 1,
+        "name": "shroud_half_a",
+        "path": "shroud_half_a_rev_0001.stl",
+        "bytes": 657062,
+        "sha256": "a147e440cae953231aa8659108656143d651aab2841465e5d29fc4585d1c350b"
+      },
+      {
+        "part_id": 2,
+        "name": "shroud_half_b",
+        "path": "shroud_half_b_rev_0001.stl",
+        "bytes": 646128,
+        "sha256": "5380ead51575380e94a4223ab5ea130467d6328939b8f7628a2256733964d995"
+      },
+      {
+        "part_id": 3,
+        "name": "hose_flange",
+        "path": "hose_flange_rev_0001.stl",
+        "bytes": 633630,
+        "sha256": "b48d2db8fa7db9085ce739e3cdbbc6bd3aaa28a0edd198959326e3f87cc777b1"
+      },
+      {
+        "part_id": 4,
+        "name": "fit_coupon_shroud_port",
+        "path": "fit_coupon_shroud_port_rev_0001.stl",
+        "bytes": 131606,
+        "sha256": "294703c1b2039995a0e5ce47ad9c5c12b0f058299cb6afef028e784e96e73830"
+      },
+      {
+        "part_id": 5,
+        "name": "fit_coupon_hose",
+        "path": "fit_coupon_hose_rev_0001.stl",
+        "bytes": 86702,
+        "sha256": "fcf8c3fb56062fc40b16d8b8e8e718c566a293f75027789a37c13cead4e409a4"
+      },
+      {
+        "part_id": 6,
+        "name": "fit_coupon_cuff_ring",
+        "path": "fit_coupon_cuff_ring_rev_0001.stl",
+        "bytes": 254838,
+        "sha256": "8ef57559a5563f93608b8815f7d22da9193e3ba18fb91a6ba2b34d8a107f2f30"
+      },
+      {
+        "part_id": 7,
+        "name": "saw_panel_mockup",
+        "path": "saw_panel_mockup_rev_0001.stl",
+        "bytes": 4937,
+        "sha256": "7239d6980fc66e5b2bd4e26f809e9b2f0301e9a2e897009df59d507259183d1f"
+      }
+    ]
+  },
+  "git": {
+    "commit": "8f266cfa2869bf1964bdb82cac2528e8d7b64f8b",
+    "dirty": true
+  },
+  "counts": {
+    "png": 4,
+    "stl": 0,
+    "artifacts": 4
+  },
+  "artifacts": [
+    {
+      "path": "dust_collection_port_exploded_isometric.png",
+      "bytes": 55101,
+      "sha256": "b2c601107e657a29d61f6ab29dd6b4f5e3e5ebea27ff563c06ae8e1b23161f0e"
+    },
+    {
+      "path": "dust_collection_port_installed_front.png",
+      "bytes": 35105,
+      "sha256": "39411800cbe22210ef226589bc6783cbe1b752815a7556a238f0af8056d138ef"
+    },
+    {
+      "path": "dust_collection_port_installed_isometric.png",
+      "bytes": 50588,
+      "sha256": "c7f45c37ef1db5fca13c5c244f34f158a9eb7455a84624a6d40d11f4feea2f4e"
+    },
+    {
+      "path": "dust_collection_port_port_face.png",
+      "bytes": 38706,
+      "sha256": "126fc678f647ad3012d361fde4f84ff7ac5323989d1437d83373166149d299ac"
+    }
+  ]
+}

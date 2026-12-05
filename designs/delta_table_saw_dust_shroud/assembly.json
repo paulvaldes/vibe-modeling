@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "primary_assembly": "dust_collection_port",
+  "review_dispatch_id": 90,
+  "assemblies": [
+    {
+      "assembly_id": "dust_collection_port",
+      "role": "product",
+      "members": [
+        {"assembly_id": "saw_shroud", "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
+        {"assembly_id": "hose_connector", "transform": {"translate": [0, 0, 190], "rotate": [0, 0, 0]}},
+        {"assembly_id": "fit_coupon_set", "transform": {"translate": [0, 300, 0], "rotate": [0, 0, 0]}}
+      ]
+    },
+    {
+      "assembly_id": "saw_shroud",
+      "role": "glued_split_shroud",
+      "members": [
+        {"part_id": 1, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
+        {"part_id": 2, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
+        {"part_id": 7, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}}
+      ]
+    },
+    {
+      "assembly_id": "hose_connector",
+      "role": "magnetic_hose_flange",
+      "members": [
+        {"part_id": 3, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}}
+      ]
+    },
+    {
+      "assembly_id": "fit_coupon_set",
+      "role": "fit_test_coupons",
+      "members": [
+        {"part_id": 4, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
+        {"part_id": 5, "transform": {"translate": [80, 0, 0], "rotate": [0, 0, 0]}},
+        {"part_id": 6, "transform": {"translate": [220, 60, 0], "rotate": [0, 0, 0]}}
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "interface_id": "shroud_seam_glue_and_pins",
+      "owner_assembly": "saw_shroud",
+      "type": "glued_seam_with_filament_pins",
+      "split_policy": "continuous_across_seam",
+      "local_frame": {"translate": [0, 0, 0], "rotate": [0, 0, 0]},
+      "engages_parts": ["shroud_half_a", "shroud_half_b"]
+    },
+    {
+      "interface_id": "saw_panel_screw_flange",
+      "owner_assembly": "saw_shroud",
+      "type": "structural_mount",
+      "split_policy": "continuous_across_seam",
+      "local_frame": {"translate": [0, 0, 0], "rotate": [0, 0, 0]},
+      "engages_parts": ["shroud_half_a", "shroud_half_b", "saw_panel_mockup"]
+    },
+    {
+      "interface_id": "magnetic_port_flange",
+      "owner_assembly": "dust_collection_port",
+      "type": "magnetic_registered_flange",
+      "split_policy": "continuous_across_seam",
+      "local_frame": {"translate": [0, 0, 190], "rotate": [0, 0, 0]},
+      "engages_parts": ["shroud_half_a", "shroud_half_b", "hose_flange"]
+    }
+  ],
+  "views": [
+    {"name": "installed_isometric", "projection": "p", "camera": [0, 0, 0, 60, 0, 30, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": true},
+    {"name": "installed_front", "projection": "o", "camera": [0, 0, 0, 90, 0, 0, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": true},
+    {"name": "port_face", "projection": "o", "camera": [0, 0, 0, 0, 0, 0, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": false},
+    {"name": "exploded_isometric", "projection": "p", "camera": [0, 0, 0, 60, 0, 30, 1600], "assembly_view": "exploded", "assembly_view_id": 1, "show_proxies": true}
+  ],
+  "view_sets": {
+    "compact": ["installed_isometric", "exploded_isometric"],
+    "full": ["installed_isometric", "installed_front", "port_face", "exploded_isometric"]
+  },
+  "geometry_exports": []
+}

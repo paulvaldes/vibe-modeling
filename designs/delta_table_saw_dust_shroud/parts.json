@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "parts": [
+    {"part_id": 1, "name": "shroud_half_a"},
+    {"part_id": 2, "name": "shroud_half_b"},
+    {"part_id": 3, "name": "hose_flange"},
+    {"part_id": 4, "name": "fit_coupon_shroud_port"},
+    {"part_id": 5, "name": "fit_coupon_hose"},
+    {"part_id": 6, "name": "fit_coupon_cuff_ring"},
+    {"part_id": 7, "name": "saw_panel_mockup"}
+  ]
+}
