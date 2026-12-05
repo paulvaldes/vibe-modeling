@@ -17,9 +17,9 @@ import scad_build_all  # noqa: E402
 import scad_render_assembly_review as assembly_review  # noqa: E402
 
 
-def record(path: Path) -> dict:
+def record(path: Path, root: Path = None) -> dict:
     return {
-        "path": path.name,
+        "path": path.relative_to(root).as_posix() if root is not None else path.name,
         "bytes": path.stat().st_size,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }
@@ -47,9 +47,11 @@ class UnifiedOutputTests(unittest.TestCase):
             }
 
             def fail_render(command, dry_run):
-                stage = Path(command[command.index("-o") + 1]).parent
+                out_path = Path(command[command.index("-o") + 1])
+                self.assertEqual(out_path.parent.name, "assembly")
+                stage = out_path.parent.parent
                 stages.append(stage)
-                self.assertEqual(stage.parent, final)
+                self.assertEqual(stage.parent.resolve(), final.resolve())
                 self.assertTrue(stage.is_dir())
                 self.assertEqual(command[0], "OpenSCAD path with spaces.exe")
                 raise RuntimeError("injected render failure")
@@ -73,30 +75,108 @@ class UnifiedOutputTests(unittest.TestCase):
 
     def test_mutable_staging_is_allowed_only_inside_design_output(self):
         accepted = scad_build.validate_output_directory(
-            REPO_ROOT / "output" / "example_box" / ".build-stage-test",
-            "example_box",
+            REPO_ROOT / "output" / "demo_design" / ".build-stage-test",
+            "demo_design",
         )
         self.assertEqual(
             accepted,
-            (REPO_ROOT / "output" / "example_box" / ".build-stage-test").resolve(),
+            (REPO_ROOT / "output" / "demo_design" / ".build-stage-test").resolve(),
         )
         with self.assertRaises(SystemExit):
             scad_build.validate_output_directory(
-                REPO_ROOT / ".tmp" / "scad" / "example_box" / "stage",
-                "example_box",
+                REPO_ROOT / ".tmp" / "scad" / "demo_design" / "stage",
+                "demo_design",
             )
         self.assertEqual(
             assembly_review.validate_build_directory(
-                REPO_ROOT / "output" / "example_box", "example_box"
+                REPO_ROOT / "output" / "demo_design", "demo_design"
             ),
-            (REPO_ROOT / "output" / "example_box").resolve(),
+            (REPO_ROOT / "output" / "demo_design").resolve(),
         )
         with self.assertRaises(SystemExit):
             assembly_review.validate_build_directory(
-                REPO_ROOT / "output" / "somewhere_else", "example_box"
+                REPO_ROOT / "output" / "somewhere_else", "demo_design"
             )
 
-    def test_unified_manifest_union_is_the_only_valid_flat_set(self):
+    def test_organized_layout_union_is_the_only_valid_set(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "design output with spaces"
+            stl = root / "stl" / "left_rev_0001.stl"
+            png = root / "renders" / "left_rev_0001" / "left_rev_0001_ortho_top.png"
+            review = root / "assembly" / "product_front.png"
+            for path, data in ((stl, b"stl"), (png, b"png"), (review, b"review")):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            build_manifest = {"artifacts": [record(stl, root), record(png, root)]}
+            assembly_manifest = {"schema_version": 1, "artifacts": [record(review, root)]}
+            (root / scad_build_all.BUILD_MANIFEST_NAME).write_text(
+                json.dumps(build_manifest), encoding="utf-8"
+            )
+            (root / scad_build_all.ASSEMBLY_MANIFEST_NAME).write_text(
+                json.dumps(assembly_manifest), encoding="utf-8"
+            )
+            expected = scad_build_all.unified_expected_names(root, build_manifest)
+            scad_build_all.validate_exact_artifacts(root, expected)
+            self.assertIn("renders/left_rev_0001/left_rev_0001_ortho_top.png", expected)
+
+            # An empty unrecorded directory fails closed.
+            (root / "renders" / "orphan").mkdir()
+            with self.assertRaises(SystemExit):
+                scad_build_all.validate_exact_artifacts(root, expected)
+            (root / "renders" / "orphan").rmdir()
+
+            # An unrecorded file inside an allowed directory fails closed.
+            (root / "stl" / "stale.stl").write_bytes(b"stale")
+            with self.assertRaises(SystemExit):
+                scad_build_all.validate_exact_artifacts(root, expected)
+
+    def test_recorded_paths_must_stay_inside_allowed_roots(self):
+        for bad in ("../escape.stl", "/abs/part.stl", "stl/../part.stl", "misc/part.stl",
+                    "stl//part.stl", "./stl/part.stl", "stl\\part.stl"):
+            with self.subTest(path=bad), self.assertRaises(SystemExit):
+                scad_build_all.validate_artifact_relpath(bad)
+        for good in ("part.stl", "stl/part.stl", "renders/part/part_ortho_top.png",
+                     "assembly/product_front.png"):
+            with self.subTest(path=good):
+                scad_build_all.validate_artifact_relpath(good)
+
+    def test_build_artifact_paths_use_organized_layout(self):
+        names = scad_build_all.expected_artifact_names([{"part_id": 1, "name": "left"}], "rev_0001")
+        self.assertIn("stl/left_rev_0001.stl", names)
+        self.assertIn("renders/left_rev_0001/left_rev_0001.png", names)
+        self.assertIn("renders/left_rev_0001/left_rev_0001_ortho_top.png", names)
+        self.assertEqual(len(names), 2 + len(scad_build.PNG_VIEW_PRESETS))
+        self.assertTrue(all("/" in name for name in names))
+
+    def test_nested_review_install_rolls_back_and_prunes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            final = Path(temporary)
+            printable = final / "stl" / "left.stl"
+            printable.parent.mkdir()
+            printable.write_bytes(b"printable")
+            old = final / "assembly" / "product_front.png"
+            old.parent.mkdir()
+            old.write_bytes(b"old")
+            (final / assembly_review.MANIFEST_NAME).write_text(
+                json.dumps({"schema_version": 1, "artifacts": [record(old, final)]}),
+                encoding="utf-8",
+            )
+            stage = final / ".assembly-stage-test"
+            (stage / "assembly").mkdir(parents=True)
+            (stage / "assembly" / "product_front.png").write_bytes(b"new")
+            (stage / "assembly" / "product_side.png").write_bytes(b"side")
+            (stage / assembly_review.MANIFEST_NAME).write_text("{}", encoding="utf-8")
+            names = {"assembly/product_front.png", "assembly/product_side.png",
+                     assembly_review.MANIFEST_NAME}
+            backup = assembly_review.install_review_set(stage, final, names)
+            self.assertEqual(old.read_bytes(), b"new")
+            self.assertTrue((final / "assembly" / "product_side.png").exists())
+            assembly_review.rollback_review_set(final, backup, names)
+            self.assertEqual(old.read_bytes(), b"old")
+            self.assertFalse((final / "assembly" / "product_side.png").exists())
+            self.assertEqual(printable.read_bytes(), b"printable")
+
+    def test_legacy_flat_manifest_union_still_audits(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "design output with spaces"
             root.mkdir()
@@ -185,6 +265,21 @@ class UnifiedOutputTests(unittest.TestCase):
             assembly_review.rollback_review_set(final, backup, names)
             self.assertEqual((final / "assembled.stl").read_bytes(), b"old")
             self.assertEqual(printable.read_bytes(), b"printable")
+
+    def test_complete_build_promotion_moves_nested_directories(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            final = Path(temporary)
+            (final / "old_flat.stl").write_bytes(b"old")
+            stage_root = final / ".build-stage-test"
+            staged = stage_root / "artifacts"
+            (staged / "stl").mkdir(parents=True)
+            (staged / "stl" / "part.stl").write_bytes(b"new")
+            backup = scad_build_all.install_artifacts(staged, final, stage_root)
+            self.assertEqual((final / "stl" / "part.stl").read_bytes(), b"new")
+            self.assertFalse((final / "old_flat.stl").exists())
+            scad_build_all.rollback_install(final, stage_root, backup)
+            self.assertTrue((final / "old_flat.stl").exists())
+            self.assertFalse((final / "stl").exists())
 
     def test_complete_build_promotion_can_restore_previous_output(self):
         with tempfile.TemporaryDirectory() as temporary:

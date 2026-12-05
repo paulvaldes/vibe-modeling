@@ -62,7 +62,7 @@ magnet_circle_d = is_undef(magnet_circle_d) ? 130.0 : magnet_circle_d;
 magnet_phase_deg = is_undef(magnet_phase_deg) ? 15.0 : magnet_phase_deg; // keeps pockets off the seam
 
 // ---- Hose flange ----
-hose_flange_t = is_undef(hose_flange_t) ? 7.0 : hose_flange_t;
+hose_flange_t = is_undef(hose_flange_t) ? 11.0 : hose_flange_t; // holds the 45 degree recess ceiling (face-down print)
 lip_radial_clearance = is_undef(lip_radial_clearance) ? 0.3 : lip_radial_clearance;
 lip_axial_clearance = is_undef(lip_axial_clearance) ? 0.3 : lip_axial_clearance;
 cuff_len = is_undef(cuff_len) ? 60.0 : cuff_len;
@@ -107,6 +107,10 @@ magnet_pocket_d = magnet_d + magnet_pocket_clearance;
 magnet_pocket_depth = magnet_t + magnet_pocket_extra_depth;
 recess_d = lip_od + 2 * lip_radial_clearance;
 recess_depth = lip_h + lip_axial_clearance;
+// The hose flange prints mating face down, so the recess ceiling is a 45 degree
+// cone from the recess wall in to the cuff bore instead of a flat, unsupported
+// 7 mm annular overhang (Bambu Studio "floating cantilever", 2026-12-05).
+recess_ceiling_h = (recess_d - cuff_id) / 2;
 
 // Steepest loft line: rectangle corner to nearest point of the port circle.
 loft_corner_run = sqrt(pow(opening_w / 2, 2) + pow(opening_h / 2, 2)) - port_bore_r;
@@ -169,7 +173,10 @@ assert(magnet_circle_d * PI / magnet_count - magnet_pocket_d >= minimum_internal
        "magnet pocket spacing ligament");
 assert(magnet_seam_clear >= minimum_internal_edge_width, "magnet pocket too close to the seam");
 // Hose flange and cuff.
-assert(hose_flange_t - recess_depth >= minimum_wall_thickness, "hose flange ceiling over lip recess");
+assert(hose_flange_t >= recess_depth + recess_ceiling_h, "45 degree recess ceiling must stay inside the hose flange disc");
+assert(hose_flange_t - minimum_structural_overlap >= recess_depth + recess_ceiling_h - minimum_structural_overlap,
+       "cuff root overlap above the recess ceiling");
+assert(port_flange_d / 2 - recess_d / 2 >= minimum_wall_thickness, "hose flange ring outside the recess");
 assert((cuff_od_tip - cuff_id) / 2 >= minimum_wall_thickness, "cuff tip wall below minimum");
 assert(cuff_od_base <= port_flange_d - 2 * minimum_internal_edge_width, "cuff base wider than flange land");
 assert(cuff_od_base > cuff_id + 2 * minimum_wall_thickness - eps, "cuff base wall below minimum");

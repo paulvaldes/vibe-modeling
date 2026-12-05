@@ -51,7 +51,7 @@ Provide a repeatable local workflow to iterate OpenSCAD prototypes, generate mul
      after every architecture-affecting change. Render the full set at blockout,
      detailed-geometry, and release milestones.
    1. Build scratch outputs:
-      - `python scripts/scad_build.py --design example_box --config designs/example_box/configs/rev_0002.json`
+      - `python scripts/scad_build.py --design <design> --config designs/<design>/configs/rev_000N.json`
       - For a design with `parts.json`, build the authoritative complete set with:
         - `python scripts/scad_build_all.py --design <design> --config designs/<design>/configs/rev_000N.json`
    2. Inspect the generated outputs in `output/<design>/`.
@@ -85,7 +85,7 @@ Provide a repeatable local workflow to iterate OpenSCAD prototypes, generate mul
   committed and pushed with source and configs; the remote is the deliverable.
 - Probes, sections, partial builds, and staging remain inside
   `output/<design>/`; successful governed commands leave that directory
-  as a flat exact set.
+  as an exact organized set (`stl/`, `renders/<part>/`, `assembly/`, manifests).
 - Do not invent artifact directories. In particular, `output/<design>_rev_000N/` is invalid.
 - Completed outputs contain no `.scad` source, probe file, or staging directory.
 - Commit source (`.scad`), config (`configs/*.json`), and the built artifacts in

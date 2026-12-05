@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Iterable, List, NoReturn, Optional, Set, Tuple
 
 import scad_build
@@ -120,14 +120,57 @@ def load_parts(path: Path) -> List[dict]:
 
 
 def expected_artifact_names(parts: Iterable[dict], revision: str) -> Set[str]:
+    """Relative artifact paths in the organized stl/ + renders/<part>/ layout."""
     names: Set[str] = set()
     for part in parts:
         output_name = f"{part['name']}_{revision}"
-        names.add(f"{output_name}.stl")
-        names.add(f"{output_name}.png")
+        names.add(scad_build.stl_relpath(output_name))
+        names.add(scad_build.render_relpath(output_name))
         for preset in scad_build.PNG_VIEW_PRESETS:
-            names.add(f"{output_name}_{preset.suffix}.png")
+            names.add(scad_build.render_relpath(output_name, preset.suffix))
     return names
+
+
+def validate_artifact_relpath(name: str) -> None:
+    """Accept organized paths under the fixed roots, or legacy flat names."""
+    pure = PurePosixPath(name)
+    if (
+        not name
+        or "\\" in name
+        or pure.is_absolute()
+        or pure.as_posix() != name
+        or any(part in ("", ".", "..") for part in name.split("/"))
+    ):
+        fail(f"Artifact path must be a normalized relative POSIX path: {name!r}")
+    if len(pure.parts) > 1 and pure.parts[0] not in scad_build.ARTIFACT_ROOTS:
+        fail(
+            f"Artifact path {name!r} must start with one of "
+            f"{', '.join(scad_build.ARTIFACT_ROOTS)}/ (or be a legacy flat name)."
+        )
+
+
+def allowed_directories(expected: Iterable[str]) -> Set[str]:
+    """Every ancestor directory of a recorded artifact path."""
+    directories: Set[str] = set()
+    for name in expected:
+        parent = PurePosixPath(name).parent
+        while str(parent) not in ("", "."):
+            directories.add(parent.as_posix())
+            parent = parent.parent
+    return directories
+
+
+def prune_empty_directories(root: Path, skip: Optional[Set[str]] = None) -> None:
+    skipped = skip or set()
+    for path in sorted(
+        (p for p in root.rglob("*") if p.is_dir()),
+        key=lambda p: len(p.parts),
+        reverse=True,
+    ):
+        if path.relative_to(root).parts[0] in skipped:
+            continue
+        if not any(path.iterdir()):
+            path.rmdir()
 
 
 def artifact_records(directory: Path, names: Iterable[str]) -> List[dict]:
@@ -163,11 +206,13 @@ def validate_exact_artifacts(
             + "\n  ".join(str(path) for path in scad_files)
         )
     actual = {path.relative_to(directory).as_posix() for path in actual_paths}
+    permitted_dirs = allowed_directories(expected)
     unexpected_dirs = sorted(
         path.relative_to(directory).as_posix()
         for path in all_paths
         if path.is_dir()
         and path.relative_to(directory).parts[0] not in ignored
+        and path.relative_to(directory).as_posix() not in permitted_dirs
     )
     missing = sorted(expected - actual)
     unexpected = sorted(actual - expected)
@@ -195,8 +240,9 @@ def recorded_artifact_names_and_validate(
         if not isinstance(record, dict) or not isinstance(record.get("path"), str):
             fail(f"Invalid artifact record in {label}: {directory}")
         name = record["path"]
-        if Path(name).name != name or name in names:
-            fail(f"Invalid or duplicate artifact path in {label}: {name!r}")
+        validate_artifact_relpath(name)
+        if name in names:
+            fail(f"Duplicate artifact path in {label}: {name!r}")
         names.add(name)
         artifact_path = directory / name
         if not artifact_path.is_file():
@@ -277,7 +323,7 @@ def safe_remove_tree(path: Path, required_parent: Path) -> None:
 
 
 def install_artifacts(staged: Path, final: Path, stage_root: Path) -> Path:
-    """Promote a staged flat set while retaining an in-output rollback copy."""
+    """Promote a staged organized set while retaining an in-output rollback copy."""
     final.mkdir(parents=True, exist_ok=True)
     backup = stage_root / "previous_output"
     backup.mkdir(parents=True, exist_ok=False)

@@ -15,10 +15,13 @@ completeness, immutability, provenance, or cross-platform behavior.
    `scad_new_revision.py`, wrappers, README examples, and calling playbooks.
 3. Preserve explicit executable/input/output logging and non-zero failure exits.
 4. Keep mutable generated staging inside `output/<design>/`; install only
-   the validated, flat artifact set into `output/<design>/`. Immutable outputs
+   the validated, organized artifact set (`stl/`, `renders/<part>/`, `assembly/`,
+   manifests at the top level) into `output/<design>/`. Immutable outputs
    use `revisions/<design>/rev_000N/`. Ignore only the command's active managed
    stage during promotion; remove it on success or failure. Ordinary audits
-   require a flat output directory with no leftover stage or source files.
+   require exactly the recorded files and their parent directories, with no leftover
+   stage, unrecorded directory, or source files. Recorded paths are relative POSIX
+   paths under the fixed roots; legacy flat manifests remain auditable.
 5. Preserve staging-before-promotion, rollback, exact-set rejection, immutable
    revision refusal, provenance hashing, and cleanup of all staging directories.
 6. Test paths containing spaces and both explicit OpenSCAD paths and PATH lookup.

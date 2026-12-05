@@ -7,7 +7,7 @@ model into printable parts: an M3-clamped registration tongue and receiver with
 a captive hex nut. It is intended for seams that need repeatable alignment,
 shear transfer, recessed hardware, and serviceable reassembly.
 
-The pattern was extracted from `cyberdeck-2`; its stated dimensions are a
+The pattern was extracted from an earlier ten-inch-rack case design; its stated dimensions are a
 starting profile, not a claim of physical validation. Select hardware and
 validate a production-derived coupon before treating any profile as fit- or
 load-verified.
@@ -110,7 +110,7 @@ declared separately, since they control different failure modes.
 
 ## Starting Profile: M3 Low-Profile Button-Head With Captive Nut
 
-The following values were used as a cyberdeck-2 starting profile. They are
+The following values were used as that design's starting profile. They are
 useful for initial sizing only and remain physically unverified until a design
 prints and measures its own coupon.
 

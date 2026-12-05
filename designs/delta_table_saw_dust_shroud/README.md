@@ -30,9 +30,9 @@ revision is not yet print-verified and no immutable revision has been published.
 |---|---|---|---|---|
 | 1 | `shroud_half_a` (x ≤ 0) | yes | saw flange on the bed | 213.7 × 154.3 × 193.0 |
 | 2 | `shroud_half_b` (x ≥ 0) | yes | saw flange on the bed | 213.7 × 154.3 × 193.0 |
-| 3 | `hose_flange` | yes | mating face on the bed, cuff up | 150 × 150 × 67 |
+| 3 | `hose_flange` | yes | mating face on the bed, cuff up | 150 × 150 × 71 |
 | 4 | `fit_coupon_shroud_port` | coupon | as exported | 64.9 × 49.6 × 13 |
-| 5 | `fit_coupon_hose` | coupon | as exported (mating face down) | 64.9 × 51.5 × 7 |
+| 5 | `fit_coupon_hose` | coupon | as exported (mating face down) | 64.9 × 51.5 × 11 |
 | 6 | `fit_coupon_cuff_ring` | coupon | as exported | Ø101.5 × 25 |
 | 7 | `saw_panel_mockup` | **reference only, do not print** | — | — |
 
@@ -57,8 +57,10 @@ Frame: z = 0 is the saw panel and +z points out toward the hose. x runs along th
 - **Port:** 30 mm collar (3 mm wall) above the loft. The Ø150 × 6 mm flange has a 45° underside chamfer (no supports needed) and a
   3 mm × 3 mm registration lip around the bore. 12 Ø5.2 × 2.2 mm magnet pockets sit on a Ø130 mm circle at 15° + 30°·k, so
   none lands on the seam (the nearest pocket edge is 14.2 mm from it).
-- **Hose flange:** Ø150 × 7 mm disc with the matching 12-pocket pattern. Its lip
-  recess is Ø108.2 × 3.3 mm (0.3 mm clearance radially and in depth). The 60 mm cuff tapers
+- **Hose flange:** Ø150 × 11 mm disc with the matching 12-pocket pattern. Its lip
+  recess is Ø108.2 × 3.3 mm (0.3 mm clearance radially and in depth). Above the recess, a 45° cone slopes in to the
+  Ø94 mm cuff bore, so the face-down print has no flat overhang. The original 7 mm disc left a flat 7 mm-wide ring
+  hanging over air, which Bambu Studio flagged as a floating cantilever; the disc was thickened so the cone fits inside it. The 60 mm cuff tapers
   from 101.6 mm outside diameter at the flange to 100.0 mm at the tip, with a Ø94 mm bore.
 - **Seam:** exterior glue lands 24 mm wide (±12 mm), 6 mm proud of the loft, plus a
   9 mm-tall pad on the saw flange. Three Ø2.0 × 8.5 mm-deep pin holes per side of the
@@ -94,8 +96,9 @@ See the active plan for the checklist. Diagnostic sections (x = −1 seam plane,
 x = −4 pin depth, y = 0 long-axis plane, z = 80 horizontal) show a continuous wall,
 land, flange and collar load path with every pin hole inside solid material.
 
-Build and audit results for the installed artifact set in `output/delta_table_saw_dust_shroud/`:
-see `build_manifest.json` and `assembly_review_manifest.json` there.
+Installed artifacts in `output/delta_table_saw_dust_shroud/`: print files in `stl/`, each part's 17 views in
+`renders/<part>/`, assembled and exploded views in `assembly/`. Build and audit provenance is in `build_manifest.json`
+and `assembly_review_manifest.json` there.
 
 ## Open physical assumptions
 

@@ -93,6 +93,12 @@ Key: `[ ]` pending task, `[x]` completed task, `[?]` needs validation, `[-]` clo
   Assembly review findings: none blocking. The halves meet flush at x = 0 with continuous seam lands. The hose flange seats on the
   lip with its face flush against the port flange, and no pocket or pin falls on the seam. Open item: physical fit only.
 
+- Post-commit correction (user report, Bambu Studio "floating cantilever" on hose_flange_rev_0001.stl): the face-down
+  hose flange's flat recess ceiling (a 7.1 mm annulus at z = 3.3) was unsupported. The 2.4 orientation check had covered the
+  shroud only. Fix: a 45 degree recess-ceiling cone down to the cuff bore, with `hose_flange_t` 7 -> 11 mm so the cone stays inside the disc.
+  An STL scan for downward faces flatter than 45 degrees above the bed now finds only the Ø5.2 magnet-pocket and Ø2 pin-hole
+  bridges on every printable part. `rev_0001` remains a mutable, unpublished candidate, so it was rebuilt in place.
+
 ## Open decisions to confirm at approval
 
 - Screw holes Ø4.5 mm suit #8 / 4.2 mm self-tapping screws with pan heads. Give a different screw size or ask for countersinks if needed.

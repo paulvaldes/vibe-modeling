@@ -19,8 +19,9 @@ exact-set validation, atomic installation, and provenance audit.
 4. Build with `scripts/scad_build_all.py`; never loop over `scad_build.py`
    manually to represent a complete design.
 5. Require managed staging inside `output/<design>/` and exact expected
-   printable and assembly artifact names. `output/<design>/` is the final,
-   flat artifact set after completion; remove staging on success or failure.
+   printable and assembly artifact paths. `output/<design>/` is the final,
+   organized artifact set after completion (`stl/`, `renders/<part>/`,
+   `assembly/`, manifests at the top level); remove staging on success or failure.
 6. Install only after all parts succeed. Replacement of `output/<design>/` must
    occur as one directory operation, never by overlay copy.
 7. Run `--audit-only` against the installed destination.

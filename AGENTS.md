@@ -35,8 +35,8 @@ documentation in the same task. Review and update when relevant:
 3. `playbooks/*.md`: repeatable execution workflows.
 4. `references/**` and `templates/*.md`: shared operational and engineering guidance.
 5. `journal/*.md`: approved repository-state checkpoints.
-6. `docs/solarpunk_series.md`: all details of the `solarpunk_*` designs, whenever they change.
-7. `downtime/*` and `docs/*`: maintenance and supplemental artifacts.
+6. `downtime/*` and `docs/*`: maintenance and supplemental artifacts.
+7. `designs/<design>/README.md`: design intent, dimensions, print and assembly notes, whenever the design changes.
 
 ## 3. Plan-Governed Operational Protocol
 
@@ -181,20 +181,16 @@ Keep the documented repository layout synchronized with `README.md`:
 - `designs/`: committed OpenSCAD source and configs.
 - `output/`: generated current/scratch outputs.
 - `revisions/`: generated numbered snapshots.
-- `docs/`: supplemental artifacts, including `docs/solarpunk_series.md`, the
-  canonical source of truth for all `solarpunk_*` designs.
+- `docs/`: supplemental artifacts.
 
-Design navigation: `designs/6u_cyberdeck/README.md` describes the standalone
-four-quadrant 6U case with an internal rear-center bridge and a two-piece lower-4U
-control cover. Its mutable `rev_0003` candidate is governed by the case plan
-`plans/current/2026-10-04-11-35-16_create-6u-cyberdeck.md` and cover plan
-`plans/current/2026-10-18-23-59-27_6u-cyberdeck-4u-control-cover.md`; physical coupon,
-calibration and slicer evidence are required before immutable publication.
+Designs in this repository (user directive 2026-12-05: the original repository's
+designs were removed; they remain in Git history before this change):
 
-Design-series canonical: every design whose directory prefix is `solarpunk_`
-must link to `docs/solarpunk_series.md` from its design README. That document
-is the single source of truth for series-level decisions and for the details of
-every member design; design-scoped docs must not conflict with it.
+- `designs/delta_table_saw_dust_shroud/README.md` - two-half glued table-saw dust
+  shroud with a magnetic 4 in hose flange; mutable `rev_0001` candidate governed by
+  `plans/current/2026-12-05-16-12-56_delta-table-saw-dust-shroud.md`.
+- `designs/p40_blower_shroud/` - user design kept out of Git on purpose through
+  `.git/info/exclude`; never stage or commit its design or output files.
 
 Artifact directory names are fixed:
 
@@ -204,8 +200,22 @@ Artifact directory names are fixed:
 - `revisions/<design>/rev_000N/` is the only numbered revision destination.
 - Never create `output/<design>_rev_000N/` or another ad hoc artifact directory.
 - Managed staging or probe source must remain under `output/<design>/` and be
-  removed before success. A completed output must be flat and contain no
-  directories or `.scad` files.
+  removed before success. A completed output contains no staging and no `.scad`
+  files, and is organized into fixed subfolders (user directive, 2026-12-05):
+
+  ```
+  output/<design>/                   (same under revisions/<design>/rev_000N/)
+    build_manifest.json
+    assembly_review_manifest.json    (when an assembly review exists)
+    stl/<part>_rev_000N.stl          (printable and reference parts)
+    renders/<part>/<part>_rev_000N[_<view>].png
+    assembly/<assembly review PNG/STL files>
+  ```
+
+  Manifests record each artifact by its POSIX path relative to the design output
+  directory. Only `stl/`, `renders/<part>/`, and `assembly/` may hold artifacts;
+  the manifests sit at the top level. Older manifests that record flat names still
+  audit until the design is rebuilt.
 - Generated artifacts in `output/` and `revisions/` MUST be committed and pushed;
   the remote artifact set is the project deliverable (user directive, 2026-09-14).
 
@@ -289,8 +299,10 @@ These rules apply unless a design documents stricter requirements:
 - A part manifest is authoritative for exported part names and completeness.
 - Complete builds stage only inside `output/<design>/`, validate before
   promotion, and remove staging on success or failure.
-- The final flat output must equal the union of every declared printable and
-  assembly artifact plus their manifests; no other file or directory is allowed.
+- The final organized output must equal the union of every declared printable and
+  assembly artifact plus their manifests. No other file is allowed, and the only
+  directories allowed are the ones that hold recorded artifacts. Recorded paths must be relative,
+  must not contain `..`, and must start with an allowed subfolder.
 - Reject missing, unexpected, duplicate, stale, or hash-mismatched artifacts.
 - Record config, parts-manifest, OpenSCAD source-tree, Git, and artifact hashes in
   `build_manifest.json`.

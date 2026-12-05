@@ -134,8 +134,8 @@ readiness and immutable publication.
 
 The active plan must name the compact and full view sets, review invalidation
 events, interface sections, independent geometry checks, approval gates, and
-artifact destination in the same flat `output/<design>/` directory as the
-printable artifacts.
+artifact destination: the `assembly/` subfolder of the same `output/<design>/`
+directory as the printable artifacts.
 
 ## Lifecycle Compliance
 

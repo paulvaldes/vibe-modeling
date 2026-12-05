@@ -90,15 +90,7 @@ path. Validate reassembly, source/config/artifact hashes, exact artifact counts 
 assembly review provenance. Keep mathematical impossibility proofs distinct from
 failed sampled trials, and geometric fit distinct from fabrication readiness.
 
-For existing Cicero reference artifacts, from repository root:
-
-```powershell
-python designs/cicero/measure_scale.py --audit-only
-```
-
-That command audits only the design-local reference set. It does not validate new
-joint geometry, replace the complete multipart pipeline, or generalize to other
-designs. Follow the [manifest build workflow](how_to_build_install_and_audit_manifest_driven_openscad_designs.md)
+Follow the [manifest build workflow](how_to_build_install_and_audit_manifest_driven_openscad_designs.md)
 for production outputs.
 
 ## Plan Binding
@@ -113,13 +105,3 @@ incompatible ownership through the governing plan rather than silently changing 
 
 Prompt -> Select/Create Plan -> Approval -> Execute approved items -> Update
 plan/docs -> Verify -> Journal checkpoint -> Commit only when authorized.
-
-## Cicero lessons and limits
-
-Cicero demonstrated a uniformly scaled 228.6 mm ear span and an oblique neck cut,
-then a whole-face section with four rear regions resting on actual cut faces in
-a 220 mm cube. Free-tilt bounding-box fits were rejected. Its 5 mm XY margin,
-0.01 mm search resolution and 0.05 mm numerical reserve are study-specific,
-not universal fabrication tolerances. Current body-only fit does not establish
-connector fit, source-shell union, strength, support-free sculpted features or
-single-owner neck architecture. See the [Cicero architecture](../designs/cicero/joint_architecture.md).

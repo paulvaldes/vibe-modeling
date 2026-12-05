@@ -22,6 +22,23 @@ class PngViewPreset(NamedTuple):
     viewall: bool = True
 
 
+# Organized artifact layout (host policy, 2026-12-05). Paths are relative to
+# the design output directory and always use POSIX separators.
+STL_DIR = "stl"
+RENDERS_DIR = "renders"
+ASSEMBLY_DIR = "assembly"
+ARTIFACT_ROOTS = (STL_DIR, RENDERS_DIR, ASSEMBLY_DIR)
+
+
+def stl_relpath(part_name: str) -> str:
+    return f"{STL_DIR}/{part_name}.stl"
+
+
+def render_relpath(part_name: str, suffix: str = "") -> str:
+    stem = f"{part_name}_{suffix}" if suffix else part_name
+    return f"{RENDERS_DIR}/{part_name}/{stem}.png"
+
+
 PNG_VIEW_PRESETS: List[PngViewPreset] = [
     PngViewPreset("iso_front_right", "p", (55, 0, 25)),
     PngViewPreset("iso_front_left", "p", (55, 0, -25)),
@@ -226,19 +243,23 @@ def main() -> int:
     part_name = resolve_part_name(config, args.part_name)
     defines = build_defines(config)
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_stl = out_dir / f"{part_name}.stl"
-    legacy_png = out_dir / f"{part_name}.png"
+    out_stl = out_dir / stl_relpath(part_name)
+    legacy_png = out_dir / render_relpath(part_name)
     named_png_paths: Dict[str, Path] = {
-        preset.suffix: out_dir / f"{part_name}_{preset.suffix}.png"
+        preset.suffix: out_dir / render_relpath(part_name, preset.suffix)
         for preset in PNG_VIEW_PRESETS
     }
+    if not args.dry_run:
+        out_stl.parent.mkdir(parents=True, exist_ok=True)
+        legacy_png.parent.mkdir(parents=True, exist_ok=True)
     required_png_paths: List[Path] = [legacy_png, *named_png_paths.values()]
 
     info(f"Config: {config_path}")
     info(f"Design: {args.design}")
     info(f"PartName: {part_name}")
     info(f"OutDir: {out_dir}")
+    info(f"STL: {out_stl}")
+    info(f"Renders: {legacy_png.parent}")
     info(f"PNGViews: {len(PNG_VIEW_PRESETS)} named + 1 legacy preview")
 
     stl_cmd = ["openscad", "-o", str(out_stl), str(main_scad), *defines]

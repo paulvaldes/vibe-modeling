@@ -61,9 +61,20 @@ def artifact_records(directory: Path, names: Iterable[str]) -> List[dict]:
 
 def expected_names(contract: dict, view_set: str) -> Set[str]:
     selected = set(contract["view_sets"][view_set])
-    names = {f"{contract['primary']}_{name}.png" for name in selected}
-    names.update(f"{item['name']}.stl" for item in contract["geometry_exports"])
+    root = scad_build.ASSEMBLY_DIR
+    names = {f"{root}/{contract['primary']}_{name}.png" for name in selected}
+    names.update(f"{root}/{item['name']}.stl" for item in contract["geometry_exports"])
     return names
+
+
+def move_file(source: Path, destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    source.rename(destination)
+
+
+def restore_backup(final: Path, backup: Path) -> None:
+    for path in sorted(p for p in backup.rglob("*") if p.is_file()):
+        move_file(path, final / path.relative_to(backup))
 
 
 def validate_exact_files(directory: Path, expected: Set[str]) -> None:
@@ -177,7 +188,11 @@ def printable_build_provenance(
     for part in raw_parts:
         if not isinstance(part, dict) or not isinstance(part.get("output_name"), str):
             fail(f"Printable build has an invalid part record: {manifest_path}")
-        stl_name = f"{part['output_name']}.stl"
+        candidates = (
+            scad_build.stl_relpath(part["output_name"]),
+            f"{part['output_name']}.stl",  # legacy flat manifests
+        )
+        stl_name = next((name for name in candidates if name in by_path), candidates[0])
         record = by_path.get(stl_name)
         if record is None:
             fail(f"Printable build is missing the authoritative STL record: {stl_name}")
@@ -222,18 +237,19 @@ def install_review_set(stage: Path, final: Path, new_names: Set[str]) -> Path:
     backup.mkdir(parents=True, exist_ok=False)
     old_names = installed_review_names(final)
     for name in old_names:
-        (final / name).rename(backup / name)
+        move_file(final / name, backup / name)
     try:
         for name in new_names:
-            (stage / name).rename(final / name)
+            move_file(stage / name, final / name)
     except Exception:
         for name in new_names:
             path = final / name
             if path.exists():
                 path.unlink()
-        for child in list(backup.iterdir()):
-            child.rename(final / child.name)
+        restore_backup(final, backup)
+        scad_build_all.prune_empty_directories(final, {stage.name})
         raise
+    scad_build_all.prune_empty_directories(final, {stage.name})
     return backup
 
 
@@ -242,8 +258,8 @@ def rollback_review_set(final: Path, backup: Path, new_names: Set[str]) -> None:
         path = final / name
         if path.exists():
             path.unlink()
-    for child in list(backup.iterdir()):
-        child.rename(final / child.name)
+    restore_backup(final, backup)
+    scad_build_all.prune_empty_directories(final, {backup.parent.name})
 
 
 def main() -> int:
@@ -301,7 +317,9 @@ def main() -> int:
         records = artifact_records(final, expected)
         if records != manifest.get("artifacts"):
             fail("Assembly-review artifact hashes or byte sizes do not match the manifest.")
-        assembly_contract.validate_geometry_exports(contract["geometry_exports"], final)
+        assembly_contract.validate_geometry_exports(
+            contract["geometry_exports"], final / scad_build.ASSEMBLY_DIR
+        )
         build_manifest = assembly_contract.load_json(
             final / scad_build_all.BUILD_MANIFEST_NAME, "Complete build manifest"
         )
@@ -317,7 +335,7 @@ def main() -> int:
     executable = scad_build.resolve_openscad_exe(args.openscad_path)
     # Host policy keeps all mutable staging inside this design's output.
     # The promotion audit ignores only this active stage; finally removes it
-    # on success or failure so ordinary audits still require a flat directory.
+    # on success or failure so ordinary audits reject any leftover directory.
     stage = final / f".assembly-stage-{uuid.uuid4().hex}"
     if stage.exists():
         fail(f"Unexpected existing staging directory: {stage}")
@@ -338,7 +356,8 @@ def main() -> int:
                     "show_proxies": view["show_proxies"],
                 }
             )
-            out_path = stage / f"{contract['primary']}_{view['name']}.png"
+            out_path = stage / scad_build.ASSEMBLY_DIR / f"{contract['primary']}_{view['name']}.png"
+            out_path.parent.mkdir(parents=True, exist_ok=True)
             command = [
                 executable,
                 "-o",
@@ -357,7 +376,8 @@ def main() -> int:
         for export in contract["geometry_exports"]:
             config = dict(base_config)
             config["part_id"] = export["dispatch_id"]
-            out_path = stage / f"{export['name']}.stl"
+            out_path = stage / scad_build.ASSEMBLY_DIR / f"{export['name']}.stl"
+            out_path.parent.mkdir(parents=True, exist_ok=True)
             command = [
                 executable,
                 "-o",
@@ -373,7 +393,9 @@ def main() -> int:
             return 0
 
         validate_exact_files(stage, expected)
-        assembly_contract.validate_geometry_exports(contract["geometry_exports"], stage)
+        assembly_contract.validate_geometry_exports(
+            contract["geometry_exports"], stage / scad_build.ASSEMBLY_DIR
+        )
         manifest = {
             "schema_version": 1,
             "design": args.design,
@@ -403,7 +425,9 @@ def main() -> int:
             )
             unified = scad_build_all.unified_expected_names(final, build_manifest)
             scad_build_all.validate_exact_artifacts(final, unified, {stage.name})
-            assembly_contract.validate_geometry_exports(contract["geometry_exports"], final)
+            assembly_contract.validate_geometry_exports(
+                contract["geometry_exports"], final / scad_build.ASSEMBLY_DIR
+            )
         except BaseException:
             rollback_review_set(final, backup, new_names)
             raise

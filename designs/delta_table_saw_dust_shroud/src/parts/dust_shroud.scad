@@ -127,6 +127,9 @@ module hose_flange() {
         }
         translate([0, 0, -1]) cylinder(d = cuff_id, h = hose_flange_t + cuff_len + 2);
         translate([0, 0, -1]) cylinder(d = recess_d, h = recess_depth + 1);
+        // 45 degree supportless recess ceiling down to the cuff bore.
+        translate([0, 0, recess_depth - eps])
+            cylinder(d1 = recess_d, d2 = cuff_id, h = recess_ceiling_h + eps);
         magnet_pockets(0, 1);
     }
 }

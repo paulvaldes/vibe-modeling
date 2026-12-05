@@ -4,10 +4,10 @@
   "design": "delta_table_saw_dust_shroud",
   "revision": "rev_0001",
   "destination": "current",
-  "generated_at_utc": "2026-12-05T21:41:42.483617+00:00",
+  "generated_at_utc": "2026-12-05T22:24:23.686904+00:00",
   "config": {
     "path": "designs/delta_table_saw_dust_shroud/configs/rev_0001.json",
-    "sha256": "07115a0d20b46090035a3f27c036ab27479189342ce3b9142a4dae71c73381ad"
+    "sha256": "39885489a82085b05a041619a691cf7ffb790256e0e37d6e2654b6a1b142b4bf"
   },
   "parts_manifest": {
     "path": "designs/delta_table_saw_dust_shroud/parts.json",
@@ -15,11 +15,11 @@
   },
   "source": {
     "path": "designs/delta_table_saw_dust_shroud/src",
-    "sha256": "ee7d0193bc8eb95769e477a465d42cab874c73708730c2315c1f4d8aec8063fa",
+    "sha256": "c0a086f8c617705ff9870c457fa26b9d7e5296f3e08932736fcf434d8cabd0cc",
     "main_scad": "designs/delta_table_saw_dust_shroud/src/main.scad"
   },
   "git": {
-    "commit": "8f266cfa2869bf1964bdb82cac2528e8d7b64f8b",
+    "commit": "401c31d0f69a6ace95246f95358c0aeca746ac99",
     "dirty": true
   },
   "openscad": "/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD",
@@ -68,634 +68,634 @@
   ],
   "artifacts": [
     {
-      "path": "fit_coupon_cuff_ring_rev_0001.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001.png",
       "bytes": 31017,
       "sha256": "5f9e19e73a5fbedf173b8c242cd39e23e78e760ce324621431863f8eab7f1c68"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001.stl",
-      "bytes": 254838,
-      "sha256": "8ef57559a5563f93608b8815f7d22da9193e3ba18fb91a6ba2b34d8a107f2f30"
-    },
-    {
-      "path": "fit_coupon_cuff_ring_rev_0001_inspect_inside_bottom_iso.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_inspect_inside_bottom_iso.png",
       "bytes": 34019,
       "sha256": "452ab7ce5db69cb123fb6fdd792b9b4529163c05088521926572d1ec69eacac4"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_inspect_inside_bottom_ortho.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_inspect_inside_bottom_ortho.png",
       "bytes": 22863,
       "sha256": "10b6aba47c3f573e57903216a7eded316888c14a892aa842f3443d76aa09d069"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_back_left.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_back_left.png",
       "bytes": 31020,
       "sha256": "2c36999b4170128b76ba32c11f82f3c9ec8d12ef8c34bba78bcb9851b2ee59c7"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_back_right.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_back_right.png",
       "bytes": 30865,
       "sha256": "580d4d2612c94cc24df1e4f4a625b5345b1a8c6d35cf9de9e04794f7024a2523"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_bottom_back_left.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_bottom_back_left.png",
       "bytes": 30786,
       "sha256": "9f2dd6516971ce1c28bdb15e8932c2260744b7e54094e861980da4d73545cb90"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_bottom_back_right.png",
       "bytes": 30577,
       "sha256": "04c0f05ace1d9704c5cf04eb8be86ca7e946f8a30e625f88e7029d6b4d18ed96"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_bottom_front_left.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_bottom_front_left.png",
       "bytes": 30577,
       "sha256": "04c0f05ace1d9704c5cf04eb8be86ca7e946f8a30e625f88e7029d6b4d18ed96"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_bottom_front_right.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_bottom_front_right.png",
       "bytes": 30787,
       "sha256": "769fa1099769709510f8f79843c949b54e1bd238d74d69994e2a902781c760d1"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_front_left.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_front_left.png",
       "bytes": 30865,
       "sha256": "580d4d2612c94cc24df1e4f4a625b5345b1a8c6d35cf9de9e04794f7024a2523"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_iso_front_right.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_iso_front_right.png",
       "bytes": 31017,
       "sha256": "5f9e19e73a5fbedf173b8c242cd39e23e78e760ce324621431863f8eab7f1c68"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_back.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_back.png",
       "bytes": 17735,
       "sha256": "0fcca1cbf5ff2fd95570a2570b14b61b90f5da6a80741a2bac107d8c895217db"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_bottom.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_bottom.png",
       "bytes": 22863,
       "sha256": "10b6aba47c3f573e57903216a7eded316888c14a892aa842f3443d76aa09d069"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_front.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_front.png",
       "bytes": 17735,
       "sha256": "0fcca1cbf5ff2fd95570a2570b14b61b90f5da6a80741a2bac107d8c895217db"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_left.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_left.png",
       "bytes": 17735,
       "sha256": "0fcca1cbf5ff2fd95570a2570b14b61b90f5da6a80741a2bac107d8c895217db"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_right.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_right.png",
       "bytes": 17735,
       "sha256": "0fcca1cbf5ff2fd95570a2570b14b61b90f5da6a80741a2bac107d8c895217db"
     },
     {
-      "path": "fit_coupon_cuff_ring_rev_0001_ortho_top.png",
+      "path": "renders/fit_coupon_cuff_ring_rev_0001/fit_coupon_cuff_ring_rev_0001_ortho_top.png",
       "bytes": 25665,
       "sha256": "df5cbb0798be37ca032f9c9d7a48ea28ac558b6c26e66e9b1406eb95ca370e19"
     },
     {
-      "path": "fit_coupon_hose_rev_0001.png",
-      "bytes": 18879,
-      "sha256": "c53411118c2834926a20512a9b69790596077a58cd7f21b3e9336e9470dd3fcc"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001.png",
+      "bytes": 19620,
+      "sha256": "bad49575feea973e671880d39e19bb37af999f54ca6a7c1904fc64e0fe2a35a3"
     },
     {
-      "path": "fit_coupon_hose_rev_0001.stl",
-      "bytes": 86702,
-      "sha256": "fcf8c3fb56062fc40b16d8b8e8e718c566a293f75027789a37c13cead4e409a4"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_inspect_inside_bottom_iso.png",
+      "bytes": 21529,
+      "sha256": "2eeb5ea535e4ad290f1220e70a20e89cb3e9862b442111ff70b11b99e8c67050"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_inspect_inside_bottom_iso.png",
-      "bytes": 20671,
-      "sha256": "d66fd130687ad7091a4c6146650bbdc7113a838b2fc1677b729f0b8c927cdde1"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_inspect_inside_bottom_ortho.png",
+      "bytes": 20324,
+      "sha256": "8de80608d45f61d81ff6fa100104b5b4066f7de85aa646aaea4eb538711eda7b"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_inspect_inside_bottom_ortho.png",
-      "bytes": 19018,
-      "sha256": "4651d75112fa81195d39af1e0654476babebf6409bc29bdab4f462125d5a66f5"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_back_left.png",
+      "bytes": 18871,
+      "sha256": "811caeeab9a9b0ea32ccc43369028a443c4cf75b1795e9c95b6fe25dfd80773c"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_back_left.png",
-      "bytes": 18692,
-      "sha256": "0dc8e383b7797c40b57b95d0a5a2317dfac270722abbe7d688d6d1bbe43c9ed1"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_back_right.png",
+      "bytes": 19431,
+      "sha256": "a2c15f1de88fc8b31c146c94f7737d93bfc3bf057afbc47492682ff72b62502f"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_back_right.png",
-      "bytes": 19313,
-      "sha256": "62c18560299d5d8c08f6f7217327f00029a1c5e4373bf9518005f39c1ca592c1"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_bottom_back_left.png",
+      "bytes": 20137,
+      "sha256": "87a9c997644beca55366856dac593b7ee0038bc980c8ae04f6dee471b4c5daf8"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_bottom_back_left.png",
-      "bytes": 19402,
-      "sha256": "3b99f9b2f42f24831999558d1b1345199082ef2611b59d1a8bb76ae13facefda"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_bottom_back_right.png",
+      "bytes": 20573,
+      "sha256": "b5ac80e6b8c94fdda9eabe56fd8ded805e5ce4e4f20e33e88c6a7c254f90e831"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_bottom_front_left.png",
+      "bytes": 21734,
+      "sha256": "8956d10517ee55ad923de9791ebd1f1a24445051d5adb720d1590abfba32130d"
+    },
+    {
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_bottom_front_right.png",
       "bytes": 20557,
-      "sha256": "6a8baa338f6097959bc2f5c11e31bb8f5aa07a4647ee5707e8ebf5d0c21cf781"
+      "sha256": "4ad0646ba698906aad1ec5897ef3b9af7035ed5dee75bc621d35d0a0955cb458"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_bottom_front_left.png",
-      "bytes": 20372,
-      "sha256": "5dafd6c84d791724a1cf3e96840735e4fdcae658b1e0042b2e1e496bb37643b6"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_front_left.png",
+      "bytes": 19438,
+      "sha256": "e97cfbf4d400b201405c7034e2734838473fe374416a61575c1ec4b8f99dff0d"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_bottom_front_right.png",
-      "bytes": 19578,
-      "sha256": "f66a43e52cd01f6c78ab22af7ff0871e000b2c3a9915d9337535c68de588290a"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_iso_front_right.png",
+      "bytes": 19620,
+      "sha256": "bad49575feea973e671880d39e19bb37af999f54ca6a7c1904fc64e0fe2a35a3"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_front_left.png",
-      "bytes": 18957,
-      "sha256": "b05391d20268aee65b4e009c076e81138d760d085502ece99e19290e7d023fac"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_back.png",
+      "bytes": 16091,
+      "sha256": "bca33fe2b7ea03ea027ede5a13686be9bbda31b2e7c0bb0c56827a4f1694c697"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_iso_front_right.png",
-      "bytes": 18879,
-      "sha256": "c53411118c2834926a20512a9b69790596077a58cd7f21b3e9336e9470dd3fcc"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_bottom.png",
+      "bytes": 20324,
+      "sha256": "8de80608d45f61d81ff6fa100104b5b4066f7de85aa646aaea4eb538711eda7b"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_ortho_back.png",
-      "bytes": 16328,
-      "sha256": "ca634550c88758bc9ddf23c21225e7805048199e98e1e9dbf7bb72f6c92a4e3d"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_front.png",
+      "bytes": 17449,
+      "sha256": "7e1e7f22cde06d06b5dd43302051c91ca2f2b116b62670a6dc362793a4cfcdf9"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_ortho_bottom.png",
-      "bytes": 19018,
-      "sha256": "4651d75112fa81195d39af1e0654476babebf6409bc29bdab4f462125d5a66f5"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_left.png",
+      "bytes": 17025,
+      "sha256": "d8a0882b2b7e30d872275b775567c406d94895ccc5d1c96fd3060b9c88e55148"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_ortho_front.png",
-      "bytes": 16809,
-      "sha256": "adf031d2aabf01a7dffbeb2427fc29e8efa16ae093eb76bf22382af7ca387bc9"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_right.png",
+      "bytes": 18045,
+      "sha256": "edc09e464770ea6b0739d525051ea20af8179b87c2902d39effac8b582b1417f"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_ortho_left.png",
-      "bytes": 16184,
-      "sha256": "6fd90e0db545783d931287fd454e884d55ef7c0a113d9ffd8c11f249977adfc7"
+      "path": "renders/fit_coupon_hose_rev_0001/fit_coupon_hose_rev_0001_ortho_top.png",
+      "bytes": 18197,
+      "sha256": "9aab0426e0f3b8c1b212adcd06b0402ac28e3075ed29345b3d6061b9b650b1f3"
     },
     {
-      "path": "fit_coupon_hose_rev_0001_ortho_right.png",
-      "bytes": 16885,
-      "sha256": "03d0a2da8717cc6dcbec1ea982d872a26c5472277e795948c3482257d049286f"
-    },
-    {
-      "path": "fit_coupon_hose_rev_0001_ortho_top.png",
-      "bytes": 18588,
-      "sha256": "eb54bd3f107443503aa5ab000cea9d406fe13cd968df8e691a466f20e2c309fa"
-    },
-    {
-      "path": "fit_coupon_shroud_port_rev_0001.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001.png",
       "bytes": 19477,
       "sha256": "0e5bedad01cd94a1fbaf42458a71182e4cadb98126f7a6a9aeece5b25fbf831b"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001.stl",
-      "bytes": 131606,
-      "sha256": "294703c1b2039995a0e5ce47ad9c5c12b0f058299cb6afef028e784e96e73830"
-    },
-    {
-      "path": "fit_coupon_shroud_port_rev_0001_inspect_inside_bottom_iso.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_inspect_inside_bottom_iso.png",
       "bytes": 20425,
       "sha256": "62074d31dd6d21573644a8278c2a52803fd12c52abd749c05786540c437930f2"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_inspect_inside_bottom_ortho.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_inspect_inside_bottom_ortho.png",
       "bytes": 20087,
       "sha256": "b996217f44b9bfadfd935abe1c9f27ca4cdbe6fdee8c6260140101a11e3d4862"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_back_left.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_back_left.png",
       "bytes": 20861,
       "sha256": "726106ce4242e927b285de8d28c02ec0ba132d5c2cb996e2508b3291acad1181"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_back_right.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_back_right.png",
       "bytes": 21107,
       "sha256": "89c6fbea6f4252412ddef81e1d4486a37796a080375c5308388af7987ce50caf"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_bottom_back_left.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_bottom_back_left.png",
       "bytes": 21063,
       "sha256": "79bc9e8449127d1f62a4a838714b3248eb5a33a6b19153f3917f9f96ac8a67ce"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_bottom_back_right.png",
       "bytes": 21912,
       "sha256": "6d138eea995ef8674aefc20e7aa5f1e63bc5436dfd2234bbcd1b5ab4ed2bdf2f"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_bottom_front_left.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_bottom_front_left.png",
       "bytes": 19551,
       "sha256": "2168ca0dbb1b7fff9c18db8a0e845b6093b9537bc2398426dc8a66251a88c30d"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_bottom_front_right.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_bottom_front_right.png",
       "bytes": 19011,
       "sha256": "6d1902a9f5c4a950576c538e1275a4836d2b13bd453216d864d303b96f2fdd6c"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_front_left.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_front_left.png",
       "bytes": 20064,
       "sha256": "dd6c01a37497586951290001899bec2c5f44afa439171f688c7d55ee8fdd965f"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_iso_front_right.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_iso_front_right.png",
       "bytes": 19477,
       "sha256": "0e5bedad01cd94a1fbaf42458a71182e4cadb98126f7a6a9aeece5b25fbf831b"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_back.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_back.png",
       "bytes": 17428,
       "sha256": "3c461c0996b940b2aea05a003200a1cae9110f2a287869b2a470207166c587a0"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_bottom.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_bottom.png",
       "bytes": 20087,
       "sha256": "b996217f44b9bfadfd935abe1c9f27ca4cdbe6fdee8c6260140101a11e3d4862"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_front.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_front.png",
       "bytes": 17165,
       "sha256": "95715296601003fceaae324a0ef6010b386597c10749a4963531e6c0a4a57143"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_left.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_left.png",
       "bytes": 17755,
       "sha256": "1836588ae06c8f49e5cf5b06ff34510307bc62ada0ec892f0560ba7bb584f729"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_right.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_right.png",
       "bytes": 17382,
       "sha256": "4ced5e56c11396c98a7908a695f2d006fca71a8eb549570a77bf9d0cc38d43e4"
     },
     {
-      "path": "fit_coupon_shroud_port_rev_0001_ortho_top.png",
+      "path": "renders/fit_coupon_shroud_port_rev_0001/fit_coupon_shroud_port_rev_0001_ortho_top.png",
       "bytes": 19064,
       "sha256": "aa4ac27e5ab0b09dc99dd3b9a4d0c1da12635eee2fe4e278af253bfe3f6fa278"
     },
     {
-      "path": "hose_flange_rev_0001.png",
-      "bytes": 31573,
-      "sha256": "a22fe9183a99becd2c79b5ee744462248324c340f22f4e74ae6f1cf155a9d632"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001.png",
+      "bytes": 32640,
+      "sha256": "2bd0d8fec4e71ef57fefc52564f638b675390e9a54e6b631eee973754e080419"
     },
     {
-      "path": "hose_flange_rev_0001.stl",
-      "bytes": 633630,
-      "sha256": "b48d2db8fa7db9085ce739e3cdbbc6bd3aaa28a0edd198959326e3f87cc777b1"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_inspect_inside_bottom_iso.png",
+      "bytes": 46247,
+      "sha256": "2b7272f6de0ae6a459b7fc79b63be9480aa5cbda1bc6022773e6f4c023822d86"
     },
     {
-      "path": "hose_flange_rev_0001_inspect_inside_bottom_iso.png",
-      "bytes": 39387,
-      "sha256": "9341439e607997639549ec6c2f7fe22ce1009e985b958d7c9312eff0cb21f82d"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_inspect_inside_bottom_ortho.png",
+      "bytes": 33696,
+      "sha256": "2c6752a458759eede241f54aae3af5bb0b5db19a9268b7f30dde37d2e9295088"
     },
     {
-      "path": "hose_flange_rev_0001_inspect_inside_bottom_ortho.png",
-      "bytes": 26302,
-      "sha256": "608cb2bd84cf019771decf661d99009acd4500bc624f267f72554d06f3718ff7"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_back_left.png",
+      "bytes": 32640,
+      "sha256": "2bd0d8fec4e71ef57fefc52564f638b675390e9a54e6b631eee973754e080419"
     },
     {
-      "path": "hose_flange_rev_0001_iso_back_left.png",
-      "bytes": 31569,
-      "sha256": "c3466113b308239bcfe9051b06ef761c56487384cfae2ad0c54c52fa6b17ce8b"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_back_right.png",
+      "bytes": 32539,
+      "sha256": "e93961c5e8d20bb8b0072c83ff9d9ea024d5369fc37c2c495fa2caa8cd014335"
     },
     {
-      "path": "hose_flange_rev_0001_iso_back_right.png",
-      "bytes": 31715,
-      "sha256": "6cd8c3c8c862a5ecc38f16fde22b2f270e8c6576291923a3e34ac0f7ec522767"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_bottom_back_left.png",
+      "bytes": 41794,
+      "sha256": "238c64d671f944edf8a4af4e9af1c7933cb3934d8bdaba370cf3900d777a198c"
     },
     {
-      "path": "hose_flange_rev_0001_iso_bottom_back_left.png",
-      "bytes": 36735,
-      "sha256": "627ba13bfd695a5008fcf1836dea0eabf49b22e23562cfa2972ce35c5334e5c3"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_bottom_back_right.png",
+      "bytes": 41508,
+      "sha256": "265ef7c6609561545a4964961092116e14b60c45cbc21b0acf941407c5b6e237"
     },
     {
-      "path": "hose_flange_rev_0001_iso_bottom_back_right.png",
-      "bytes": 36682,
-      "sha256": "c0ea610bd5c9e515948a0749a9da58581741fe68b653c3c64ebd2291e7d34a86"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_bottom_front_left.png",
+      "bytes": 41511,
+      "sha256": "2f572e3fdae943f494d918768e3b31f89a815d3779d3cde23ea66d1201dae978"
     },
     {
-      "path": "hose_flange_rev_0001_iso_bottom_front_left.png",
-      "bytes": 36682,
-      "sha256": "c0ea610bd5c9e515948a0749a9da58581741fe68b653c3c64ebd2291e7d34a86"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_bottom_front_right.png",
+      "bytes": 41804,
+      "sha256": "f27240db1e617fbf9d03a95442a655b7aff06656107a1a3b911e1ade5aacc1ef"
     },
     {
-      "path": "hose_flange_rev_0001_iso_bottom_front_right.png",
-      "bytes": 36753,
-      "sha256": "d56bdd609af2c20755f1b3d7da40321bb21ac4ccbd9469506934172de374d649"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_front_left.png",
+      "bytes": 32539,
+      "sha256": "e93961c5e8d20bb8b0072c83ff9d9ea024d5369fc37c2c495fa2caa8cd014335"
     },
     {
-      "path": "hose_flange_rev_0001_iso_front_left.png",
-      "bytes": 31709,
-      "sha256": "2bfcae64f84a8e205662e201df0ada91f071c0618e650f125cfa905dc1553c56"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_iso_front_right.png",
+      "bytes": 32640,
+      "sha256": "2bd0d8fec4e71ef57fefc52564f638b675390e9a54e6b631eee973754e080419"
     },
     {
-      "path": "hose_flange_rev_0001_iso_front_right.png",
-      "bytes": 31573,
-      "sha256": "a22fe9183a99becd2c79b5ee744462248324c340f22f4e74ae6f1cf155a9d632"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_back.png",
+      "bytes": 18804,
+      "sha256": "15ad49eb18cd021f68531fec7aea2996c7feb5201781dbfc17ab561dc3d4b14b"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_back.png",
-      "bytes": 18671,
-      "sha256": "88b51159e09e6e90d2be13c7ca0eea09c34ced5c3af303d120156e67387b01d5"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_bottom.png",
+      "bytes": 33696,
+      "sha256": "2c6752a458759eede241f54aae3af5bb0b5db19a9268b7f30dde37d2e9295088"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_bottom.png",
-      "bytes": 26302,
-      "sha256": "608cb2bd84cf019771decf661d99009acd4500bc624f267f72554d06f3718ff7"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_front.png",
+      "bytes": 18733,
+      "sha256": "f3e8057db081cb21f17609dc33f84596ecaee7e087e5c3b36706cdbbe921af63"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_front.png",
-      "bytes": 18671,
-      "sha256": "88b51159e09e6e90d2be13c7ca0eea09c34ced5c3af303d120156e67387b01d5"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_left.png",
+      "bytes": 18733,
+      "sha256": "f3e8057db081cb21f17609dc33f84596ecaee7e087e5c3b36706cdbbe921af63"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_left.png",
-      "bytes": 18671,
-      "sha256": "88b51159e09e6e90d2be13c7ca0eea09c34ced5c3af303d120156e67387b01d5"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_right.png",
+      "bytes": 18733,
+      "sha256": "f3e8057db081cb21f17609dc33f84596ecaee7e087e5c3b36706cdbbe921af63"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_right.png",
-      "bytes": 18671,
-      "sha256": "88b51159e09e6e90d2be13c7ca0eea09c34ced5c3af303d120156e67387b01d5"
+      "path": "renders/hose_flange_rev_0001/hose_flange_rev_0001_ortho_top.png",
+      "bytes": 28232,
+      "sha256": "aed5c656016ee27164f6f49d01669d53923b3e2a912cf52515188f8a7990ab58"
     },
     {
-      "path": "hose_flange_rev_0001_ortho_top.png",
-      "bytes": 28071,
-      "sha256": "7aeae5f71e2731f600cbcf56b4d474c8afda3d8643b8041e1f0f22aca6fb5cfd"
-    },
-    {
-      "path": "saw_panel_mockup_rev_0001.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001.png",
       "bytes": 23308,
       "sha256": "b09b2924fe705a66d1cb45f8363410f9a71dbf19353c94deece21a17301a2a7f"
     },
     {
-      "path": "saw_panel_mockup_rev_0001.stl",
-      "bytes": 4937,
-      "sha256": "7239d6980fc66e5b2bd4e26f809e9b2f0301e9a2e897009df59d507259183d1f"
-    },
-    {
-      "path": "saw_panel_mockup_rev_0001_inspect_inside_bottom_iso.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_inspect_inside_bottom_iso.png",
       "bytes": 24150,
       "sha256": "04b8eddac3eb1b3b49d3f6c3c809147c7568290a7f859c22d84b8a60b13eb592"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_inspect_inside_bottom_ortho.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_inspect_inside_bottom_ortho.png",
       "bytes": 17424,
       "sha256": "b7558393e489de39fa5ffaf8fa6b764bcd486d73f751f92678452d6945494e1f"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_back_left.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_back_left.png",
       "bytes": 23308,
       "sha256": "350f0942759bbddd030f659df4c3e57a3f6ce18442635a5ef429fd64297acda1"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_back_right.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_back_right.png",
       "bytes": 23599,
       "sha256": "42712aa52665a90f17bc2cbfbd5c81a7b87c4ab1d29326a6924325988bd7d497"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_bottom_back_left.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_bottom_back_left.png",
       "bytes": 23586,
       "sha256": "ce1d174f961898851812140b5049d2e6c764c3968342911162f037b5e8aaac54"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_bottom_back_right.png",
       "bytes": 23434,
       "sha256": "53634fa9be2b0a2327035f8ea53f666c888651d5e56ea58dbc031b51e3b3ab3c"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_bottom_front_left.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_bottom_front_left.png",
       "bytes": 23434,
       "sha256": "53634fa9be2b0a2327035f8ea53f666c888651d5e56ea58dbc031b51e3b3ab3c"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_bottom_front_right.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_bottom_front_right.png",
       "bytes": 23586,
       "sha256": "ce1d174f961898851812140b5049d2e6c764c3968342911162f037b5e8aaac54"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_front_left.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_front_left.png",
       "bytes": 23599,
       "sha256": "828c51a29c81895ae3519d9b5fa1f6ef2d1d36dfe596721a36392ce983ecd3f2"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_iso_front_right.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_iso_front_right.png",
       "bytes": 23308,
       "sha256": "b09b2924fe705a66d1cb45f8363410f9a71dbf19353c94deece21a17301a2a7f"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_back.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_back.png",
       "bytes": 16973,
       "sha256": "382548541b09e31777e322911ab0c7d65f3d2cbec6ca6c039c30a9eac463a184"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_bottom.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_bottom.png",
       "bytes": 17424,
       "sha256": "b7558393e489de39fa5ffaf8fa6b764bcd486d73f751f92678452d6945494e1f"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_front.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_front.png",
       "bytes": 16973,
       "sha256": "382548541b09e31777e322911ab0c7d65f3d2cbec6ca6c039c30a9eac463a184"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_left.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_left.png",
       "bytes": 16974,
       "sha256": "78e8ef946ae4aa3ce92fbd1ff56d39ca7162e35179d48526bccebf1794ef218c"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_right.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_right.png",
       "bytes": 16974,
       "sha256": "78e8ef946ae4aa3ce92fbd1ff56d39ca7162e35179d48526bccebf1794ef218c"
     },
     {
-      "path": "saw_panel_mockup_rev_0001_ortho_top.png",
+      "path": "renders/saw_panel_mockup_rev_0001/saw_panel_mockup_rev_0001_ortho_top.png",
       "bytes": 17424,
       "sha256": "b7558393e489de39fa5ffaf8fa6b764bcd486d73f751f92678452d6945494e1f"
     },
     {
-      "path": "shroud_half_a_rev_0001.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001.png",
       "bytes": 32965,
       "sha256": "6cc9759c52bb49d4b635ac2706cc95c4e676a1aac2bf6580a73558232e107bfe"
     },
     {
-      "path": "shroud_half_a_rev_0001.stl",
-      "bytes": 657062,
-      "sha256": "a147e440cae953231aa8659108656143d651aab2841465e5d29fc4585d1c350b"
-    },
-    {
-      "path": "shroud_half_a_rev_0001_inspect_inside_bottom_iso.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_inspect_inside_bottom_iso.png",
       "bytes": 36654,
       "sha256": "a4d1a56f87677c325a198b8e3d7501c1147fb927a982bc5662535485f7131475"
     },
     {
-      "path": "shroud_half_a_rev_0001_inspect_inside_bottom_ortho.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_inspect_inside_bottom_ortho.png",
       "bytes": 29270,
       "sha256": "f97348f748fb969d4cf9fd6deef0fe20e2d8e74f49f96ad02acad150a41c306b"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_back_left.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_back_left.png",
       "bytes": 44395,
       "sha256": "b28c3cbafc706632ad8801f366c01459532beddabbae8679c2f558190deda3f3"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_back_right.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_back_right.png",
       "bytes": 35426,
       "sha256": "44dff2d5c5206ed477b948d1e81bedcd69c80217448b261751bbb1598abdc3ad"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_bottom_back_left.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_bottom_back_left.png",
       "bytes": 33621,
       "sha256": "fdcebd58f0928922b0e4a48d58ff4cfeaf204b521a7def0b1d3d9eae3f5ce4d7"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_bottom_back_right.png",
       "bytes": 33150,
       "sha256": "4283e88009fca5b8d4c6a81495b7b6763ddb5997413911517f489abd5562f8df"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_bottom_front_left.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_bottom_front_left.png",
       "bytes": 31116,
       "sha256": "1f86104430548df85949058815f60070a701c2152ed034100f9ba5ae240193ee"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_bottom_front_right.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_bottom_front_right.png",
       "bytes": 32106,
       "sha256": "9927c15497892f32af9bf5b8280ebccd5f74b2795041a061fd7b31a731d4343b"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_front_left.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_front_left.png",
       "bytes": 41824,
       "sha256": "fc969634ad60074499a33a0c65d511dd128a56288424c77a2cc1878187973d13"
     },
     {
-      "path": "shroud_half_a_rev_0001_iso_front_right.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_iso_front_right.png",
       "bytes": 32965,
       "sha256": "6cc9759c52bb49d4b635ac2706cc95c4e676a1aac2bf6580a73558232e107bfe"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_back.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_back.png",
       "bytes": 28972,
       "sha256": "96cbfe1cbf6c74694f5c41299d738d8d0c524478c32e8b701cde4e52de0118ca"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_bottom.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_bottom.png",
       "bytes": 29270,
       "sha256": "f97348f748fb969d4cf9fd6deef0fe20e2d8e74f49f96ad02acad150a41c306b"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_front.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_front.png",
       "bytes": 26037,
       "sha256": "6826bb3cd9e7bc11fc3875ca068686641a46c38aecdcb6702e897c4b22088e91"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_left.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_left.png",
       "bytes": 31766,
       "sha256": "82ead79efff501b284526f784163c9308374d22574aae4c8de220b00a6ffb281"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_right.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_right.png",
       "bytes": 28690,
       "sha256": "dfc05d06430cfccca32f2524f7c8bb5f51940bd1130aabef62c759a3d2377e22"
     },
     {
-      "path": "shroud_half_a_rev_0001_ortho_top.png",
+      "path": "renders/shroud_half_a_rev_0001/shroud_half_a_rev_0001_ortho_top.png",
       "bytes": 27384,
       "sha256": "844db2d6a81812afa1b260112a9ae61dddae131d3a9f27030f563b7a0f0e150d"
     },
     {
-      "path": "shroud_half_b_rev_0001.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001.png",
       "bytes": 44380,
       "sha256": "94576f9f62edd5bb22307af14be25bbf89fd37737272f89752bcd98cd771b617"
     },
     {
-      "path": "shroud_half_b_rev_0001.stl",
-      "bytes": 646128,
-      "sha256": "5380ead51575380e94a4223ab5ea130467d6328939b8f7628a2256733964d995"
-    },
-    {
-      "path": "shroud_half_b_rev_0001_inspect_inside_bottom_iso.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_inspect_inside_bottom_iso.png",
       "bytes": 31655,
       "sha256": "b8fea206c11f402b80fc49fb4e7543b5c1d64f163da360df8d88c25fe8269629"
     },
     {
-      "path": "shroud_half_b_rev_0001_inspect_inside_bottom_ortho.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_inspect_inside_bottom_ortho.png",
       "bytes": 28405,
       "sha256": "f6bfcb7f6b3b2b21f6b3079b0f15fb80caf19311946547777007d3a2f598a672"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_back_left.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_back_left.png",
       "bytes": 32965,
       "sha256": "5cceffe9a6f45d3b887ea250521da3cba2931c1cb74ede77130f4827ed00b401"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_back_right.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_back_right.png",
       "bytes": 41828,
       "sha256": "e3dd35d6d5454075e57f3a49dff79e720a88ea65f8152a9f995bbdb81e2c7a27"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_bottom_back_left.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_bottom_back_left.png",
       "bytes": 32115,
       "sha256": "1d7df4e7205386bf82065c90b94ffd36fad2fcb0a4b5c92fa8245095a99af780"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_bottom_back_right.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_bottom_back_right.png",
       "bytes": 31134,
       "sha256": "29192864fdbd080d34bc0c14b0701d4b9770b42134a131981b59fe6a40cf7376"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_bottom_front_left.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_bottom_front_left.png",
       "bytes": 33152,
       "sha256": "a24b8d90da0c7479f7fa413b619ec348385eb7655e14d7a161fecbc2f3c5cf0f"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_bottom_front_right.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_bottom_front_right.png",
       "bytes": 33621,
       "sha256": "fdcebd58f0928922b0e4a48d58ff4cfeaf204b521a7def0b1d3d9eae3f5ce4d7"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_front_left.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_front_left.png",
       "bytes": 35423,
       "sha256": "b90c0e415ce780b97df26b37df54f0d0c1a52a634d40691007d95dd7136c732b"
     },
     {
-      "path": "shroud_half_b_rev_0001_iso_front_right.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_iso_front_right.png",
       "bytes": 44380,
       "sha256": "94576f9f62edd5bb22307af14be25bbf89fd37737272f89752bcd98cd771b617"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_back.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_back.png",
       "bytes": 26037,
       "sha256": "6826bb3cd9e7bc11fc3875ca068686641a46c38aecdcb6702e897c4b22088e91"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_bottom.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_bottom.png",
       "bytes": 28405,
       "sha256": "f6bfcb7f6b3b2b21f6b3079b0f15fb80caf19311946547777007d3a2f598a672"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_front.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_front.png",
       "bytes": 28972,
       "sha256": "96cbfe1cbf6c74694f5c41299d738d8d0c524478c32e8b701cde4e52de0118ca"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_left.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_left.png",
       "bytes": 28690,
       "sha256": "dfc05d06430cfccca32f2524f7c8bb5f51940bd1130aabef62c759a3d2377e22"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_right.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_right.png",
       "bytes": 31766,
       "sha256": "82ead79efff501b284526f784163c9308374d22574aae4c8de220b00a6ffb281"
     },
     {
-      "path": "shroud_half_b_rev_0001_ortho_top.png",
+      "path": "renders/shroud_half_b_rev_0001/shroud_half_b_rev_0001_ortho_top.png",
       "bytes": 27976,
       "sha256": "503f2557bd189dba16bbce025d0d5309b1f5241b3cac70c62727982817a1967b"
+    },
+    {
+      "path": "stl/fit_coupon_cuff_ring_rev_0001.stl",
+      "bytes": 254838,
+      "sha256": "6df5c78b3fd2fc90e2e56f2198a5f2a633ad058cf1facabc7ea9fff87339c046"
+    },
+    {
+      "path": "stl/fit_coupon_hose_rev_0001.stl",
+      "bytes": 103433,
+      "sha256": "8f1c03c3a25c445b84809e1c2111b5e571b031d5b196a9fa42a5af9c2af70bdd"
+    },
+    {
+      "path": "stl/fit_coupon_shroud_port_rev_0001.stl",
+      "bytes": 131606,
+      "sha256": "355ccbfaa001e1d767df27dfabf53a84de5844dee1e37bdc11fa85d535fc6a20"
+    },
+    {
+      "path": "stl/hose_flange_rev_0001.stl",
+      "bytes": 727259,
+      "sha256": "9707e859594875b4a25634616fb8c62a99d4d98a07d8f702c9264833fc4c5e3b"
+    },
+    {
+      "path": "stl/saw_panel_mockup_rev_0001.stl",
+      "bytes": 4937,
+      "sha256": "7239d6980fc66e5b2bd4e26f809e9b2f0301e9a2e897009df59d507259183d1f"
+    },
+    {
+      "path": "stl/shroud_half_a_rev_0001.stl",
+      "bytes": 657062,
+      "sha256": "fb11aa3c2f035656d3d2a93a117d3bc528b4f934469699f649e3b9339441055e"
+    },
+    {
+      "path": "stl/shroud_half_b_rev_0001.stl",
+      "bytes": 646128,
+      "sha256": "dac6636e16e46ee671e695ec4b84b053055ecf38487b4d07dc6417fa8341d96c"
     }
   ]
 }
