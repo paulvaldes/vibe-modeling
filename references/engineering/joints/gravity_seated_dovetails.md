@@ -115,7 +115,7 @@ Do not silently waive a requirement to retain an earlier piece count.
 ## Governing workflows
 
 Use the [split/reassembly](../../../playbooks/how_to_design_split_print_parts_and_verify_reassembly.md),
-[structural joins](../../../playbooks/how_to_design_and_verify_structural_openscad_joins.md),
+[structural joins](../../../playbooks/how_to_design_and_verify_structural_cad_joins.md),
 [moving parts](../../../playbooks/how_to_design_and_verify_mating_sliding_and_moving_parts.md),
 [fit coupons](../../../playbooks/how_to_create_fit_test_coupons_and_partial_prints.md),
 and [flat-bed slicing](../../../playbooks/how_to_slice_large_objects_for_flat_bed_printing.md)

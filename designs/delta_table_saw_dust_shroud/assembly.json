@@ -1,78 +1,141 @@
 {
-  "schema_version": 1,
-  "primary_assembly": "dust_collection_port",
-  "review_dispatch_id": 90,
-  "assemblies": [
-    {
-      "assembly_id": "dust_collection_port",
-      "role": "product",
-      "members": [
-        {"assembly_id": "saw_shroud", "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
-        {"assembly_id": "hose_connector", "transform": {"translate": [0, 0, 190], "rotate": [0, 0, 0]}},
-        {"assembly_id": "fit_coupon_set", "transform": {"translate": [0, 300, 0], "rotate": [0, 0, 0]}}
-      ]
-    },
-    {
-      "assembly_id": "saw_shroud",
-      "role": "glued_split_shroud",
-      "members": [
-        {"part_id": 1, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
-        {"part_id": 2, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
-        {"part_id": 7, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}}
-      ]
-    },
-    {
-      "assembly_id": "hose_connector",
-      "role": "magnetic_hose_flange",
-      "members": [
-        {"part_id": 3, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}}
-      ]
-    },
-    {
-      "assembly_id": "fit_coupon_set",
-      "role": "fit_test_coupons",
-      "members": [
-        {"part_id": 4, "transform": {"translate": [0, 0, 0], "rotate": [0, 0, 0]}},
-        {"part_id": 5, "transform": {"translate": [80, 0, 0], "rotate": [0, 0, 0]}},
-        {"part_id": 6, "transform": {"translate": [220, 60, 0], "rotate": [0, 0, 0]}}
-      ]
-    }
-  ],
-  "interfaces": [
-    {
-      "interface_id": "shroud_seam_glue_and_pins",
-      "owner_assembly": "saw_shroud",
-      "type": "glued_seam_with_filament_pins",
-      "split_policy": "continuous_across_seam",
-      "local_frame": {"translate": [0, 0, 0], "rotate": [0, 0, 0]},
-      "engages_parts": ["shroud_half_a", "shroud_half_b"]
-    },
-    {
-      "interface_id": "saw_panel_screw_flange",
-      "owner_assembly": "saw_shroud",
-      "type": "structural_mount",
-      "split_policy": "continuous_across_seam",
-      "local_frame": {"translate": [0, 0, 0], "rotate": [0, 0, 0]},
-      "engages_parts": ["shroud_half_a", "shroud_half_b", "saw_panel_mockup"]
-    },
-    {
-      "interface_id": "magnetic_port_flange",
-      "owner_assembly": "dust_collection_port",
-      "type": "magnetic_registered_flange",
-      "split_policy": "continuous_across_seam",
-      "local_frame": {"translate": [0, 0, 190], "rotate": [0, 0, 0]},
-      "engages_parts": ["shroud_half_a", "shroud_half_b", "hose_flange"]
-    }
-  ],
-  "views": [
-    {"name": "installed_isometric", "projection": "p", "camera": [0, 0, 0, 60, 0, 30, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": true},
-    {"name": "installed_front", "projection": "o", "camera": [0, 0, 0, 90, 0, 0, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": true},
-    {"name": "port_face", "projection": "o", "camera": [0, 0, 0, 0, 0, 0, 1400], "assembly_view": "product", "assembly_view_id": 0, "show_proxies": false},
-    {"name": "exploded_isometric", "projection": "p", "camera": [0, 0, 0, 60, 0, 30, 1600], "assembly_view": "exploded", "assembly_view_id": 1, "show_proxies": true}
-  ],
-  "view_sets": {
-    "compact": ["installed_isometric", "exploded_isometric"],
-    "full": ["installed_isometric", "installed_front", "port_face", "exploded_isometric"]
+ "schema": "solidcraft-assembly/1",
+ "product": "dust_collection_port",
+ "assemblies": [
+  {
+   "name": "dust_collection_port",
+   "subassemblies": [
+    "saw_shroud",
+    "hose_connector"
+   ]
   },
-  "geometry_exports": []
+  {
+   "name": "saw_shroud",
+   "parts": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "saw_panel_mockup"
+   ]
+  },
+  {
+   "name": "hose_connector",
+   "parts": [
+    "hose_flange"
+   ]
+  },
+  {
+   "name": "fit_coupon_set",
+   "parts": [
+    "fit_coupon_shroud_port",
+    "fit_coupon_hose",
+    "fit_coupon_cuff_ring"
+   ]
+  }
+ ],
+ "exclude_from_product": [
+  "fit_coupon_shroud_port",
+  "fit_coupon_hose",
+  "fit_coupon_cuff_ring",
+  "saw_panel_mockup"
+ ],
+ "interfaces": [
+  {
+   "name": "glued_seam",
+   "parts": [
+    "shroud_half_a",
+    "shroud_half_b"
+   ],
+   "split_policy": "continuous_across_seam",
+   "note": "x = 0 plane; 24 mm glue land and 6 filament-pin holes, one owner body split once"
+  },
+  {
+   "name": "saw_mount",
+   "parts": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "saw_panel_mockup"
+   ],
+   "split_policy": "continuous_across_seam",
+   "note": "5 mm saw flange, 14 screw holes, none within 12 mm of the seam"
+  },
+  {
+   "name": "magnetic_port",
+   "parts": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "hose_flange"
+   ],
+   "split_policy": "separate_bridge",
+   "note": "lip into recess (0.3 mm clearance), 12 + 12 magnets on a 130 mm circle"
+  }
+ ],
+ "views": [
+  {
+   "name": "installed_iso",
+   "view": "iso",
+   "show": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "hose_flange",
+    "saw_panel_mockup"
+   ],
+   "styles": {
+    "saw_panel_mockup": "opacity=0.35"
+   }
+  },
+  {
+   "name": "installed_front",
+   "view": "front",
+   "show": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "hose_flange",
+    "saw_panel_mockup"
+   ]
+  },
+  {
+   "name": "port_face",
+   "view": "top",
+   "show": [
+    "shroud_half_a",
+    "shroud_half_b"
+   ]
+  },
+  {
+   "name": "exploded_iso",
+   "view": "iso",
+   "show": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "hose_flange"
+   ],
+   "explode": {
+    "shroud_half_a": [
+     -60,
+     0,
+     0
+    ],
+    "shroud_half_b": [
+     60,
+     0,
+     0
+    ],
+    "hose_flange": [
+     0,
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "name": "section_y0",
+   "view": "back",
+   "show": [
+    "shroud_half_a",
+    "shroud_half_b",
+    "hose_flange"
+   ],
+   "section": "y=0"
+  }
+ ]
 }

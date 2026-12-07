@@ -4,7 +4,7 @@
 
 ## Objective
 
-Review OpenSCAD changes for geometry, fit, structure, variant, and artifact
+Review SolidCraft command-script changes for geometry, fit, structure, variant, and artifact
 regressions before accepting a revision.
 
 ## Review Procedure

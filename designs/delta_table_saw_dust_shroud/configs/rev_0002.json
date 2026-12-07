@@ -1,0 +1,19 @@
+{
+ "revision": "rev_0002",
+ "status": "SolidCraft remodel of the rev_0001 candidate (loft depth 165 mm, lofted transition); physical fit coupons still unprinted",
+ "parameters": {
+  "opening_l": "15.25 in",
+  "opening_w": "4.5 in",
+  "port_d": "4 in",
+  "loft_depth": "165 mm",
+  "wall": "3 mm",
+  "minimum_wall_thickness": "3 mm",
+  "minimum_structural_overlap": "3 mm",
+  "magnet_d": "5.2 mm",
+  "magnet_depth": "2.2 mm",
+  "lip_clearance": "0.3 mm",
+  "pin_d": "2 mm",
+  "cuff_od_base": "101.6 mm",
+  "cuff_od_tip": "100 mm"
+ }
+}

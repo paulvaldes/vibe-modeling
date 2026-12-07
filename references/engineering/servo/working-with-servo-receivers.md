@@ -1,5 +1,10 @@
 # Servo Horn Receiver Voids for Agentic OpenSCAD Designs
 
+> **Host note (2026-12-07):** this repository now models in SolidCraft. The dimensions, clearances, and rules here
+> are tool-independent. Treat the OpenSCAD snippets as pseudocode: implement each module as SolidCraft command-script
+> features with named parameters, and each `assert()` as a `parts.json` check
+> (`playbooks/how_to_migrate_openscad_designs_to_solidcraft.md`).
+
 Technical reference for `vibe-modeling` projects that need to design printed parts which receive servo horns, servo arms, or servo discs.
 
 ## 1. Purpose

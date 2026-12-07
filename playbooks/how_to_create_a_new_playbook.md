@@ -34,7 +34,7 @@ Create a new playbook when:
 Examples:
 
 - `how_to_run_release_builds.md`
-- `troubleshooting_openscad_path_resolution.md`
+- `troubleshooting_solidcraft_path_resolution.md`
 
 ### File Structure (Template)
 

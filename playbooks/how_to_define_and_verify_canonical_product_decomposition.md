@@ -48,7 +48,7 @@ silently change product ownership.
 ## Evidence Rules
 
 - A declaration is a requirement, not proof.
-- OpenSCAD assertions may prove construction parameters but not user intent.
+- `parts.json` checks may prove construction parameters but not user intent.
 - Exported-geometry measurements and reviewed assembly artifacts must confirm
   machine-verifiable spatial claims independently.
 - A build manifest proves which files were built; it does not prove the correct

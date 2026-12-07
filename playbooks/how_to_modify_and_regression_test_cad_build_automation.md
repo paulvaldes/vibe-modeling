@@ -11,8 +11,8 @@ completeness, immutability, provenance, or cross-platform behavior.
 
 1. Record current CLI help, supported destinations, expected views, manifest
    schema, and representative dry-run/audit results.
-2. Map the change across `scad_build.py`, `scad_build_all.py`,
-   `scad_new_revision.py`, wrappers, README examples, and calling playbooks.
+2. Map the change across `sc_build.py`, `rebuild_stale_designs.py`,
+   `sc_publish_revision.py`, `tests/test_sc_build.py`, README examples, and calling playbooks.
 3. Preserve explicit executable/input/output logging and non-zero failure exits.
 4. Keep mutable generated staging inside `output/<design>/`; install only
    the validated, organized artifact set (`stl/`, `renders/<part>/`, `assembly/`,
@@ -21,13 +21,15 @@ completeness, immutability, provenance, or cross-platform behavior.
    stage during promotion; remove it on success or failure. Ordinary audits
    require exactly the recorded files and their parent directories, with no leftover
    stage, unrecorded directory, or source files. Recorded paths are relative POSIX
-   paths under the fixed roots; legacy flat manifests remain auditable.
+   paths under the fixed roots; manifests of an older schema fail the audit
+   and require a rebuild.
 5. Preserve staging-before-promotion, rollback, exact-set rejection, immutable
    revision refusal, provenance hashing, and cleanup of all staging directories.
-6. Test paths containing spaces and both explicit OpenSCAD paths and PATH lookup.
-7. Exercise single-part dry-run, complete manifest dry-run, passing audit, and
-   deliberately failing missing/unexpected/hash-mismatch cases.
-8. Verify wrapper arguments and help text remain synchronized.
+6. Test paths containing spaces, and both an explicit `--solidcraft` path and PATH lookup.
+7. Run `python3 -m unittest discover -s tests`: path rules, STL analysis, checks,
+   design validation, passing audits, deliberately failing
+   missing/unexpected/hash-mismatch/stale cases, and the real-CLI integration build.
+8. Verify `--help` text and the README command examples remain synchronized.
 9. Update documentation and any artifact-schema compatibility notes.
 
 ## Verification

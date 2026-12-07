@@ -1,76 +1,63 @@
-"""Rebuild governed multipart CAD outputs whose design tree is newer than its build.
+#!/usr/bin/env python3
+"""Rebuild every SolidCraft design whose installed output is missing, failing or stale.
 
-Designed for VS Code's preLaunchTask. Only complete printable-manifest builds
-and their installed-output audits run automatically; the expensive, supplementary
-assembly review remains an explicit release-checkpoint command.
+A design (a folder under designs/ with parts.json) is stale when
+`sc_build.py --audit-only` reports a problem: a changed source tree, config,
+parts.json or assembly.json, a missing or altered artifact, or no manifest at
+all. Stale designs are rebuilt with the config recorded in the installed
+manifest (the newest configs/rev_*.json when there is none) and audited again.
+
+    python scripts/rebuild_stale_designs.py --all
+    python scripts/rebuild_stale_designs.py --design p40_blower_shroud
+    python scripts/rebuild_stale_designs.py --all --dry-run
 """
-from __future__ import annotations
 
 import argparse
-import json
-import subprocess
 import sys
 from pathlib import Path
 
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def newest_mtime(path: Path) -> float:
-    return max((p.stat().st_mtime for p in path.rglob("*") if p.is_file()), default=0)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sc_build  # noqa: E402
 
 
-def configured_path(design: Path) -> Path | None:
-    manifest = ROOT / "output" / design.name / "build_manifest.json"
-    if manifest.is_file():
-        try:
-            value = json.loads(manifest.read_text(encoding="utf-8"))["config"]["path"]
-            candidate = ROOT / value
-            if candidate.is_file():
-                return candidate
-        except (KeyError, TypeError, json.JSONDecodeError):
-            pass
-    configs = sorted((design / "configs").glob("*.json")) if (design / "configs").is_dir() else []
-    return configs[0] if len(configs) == 1 else None
+def designs(repo):
+    return sorted(p.parent.name for p in (repo / "designs").glob("*/parts.json"))
 
 
-def audit(design: str, config: Path) -> int:
-    command = [sys.executable, "scripts/scad_build_all.py", "--design", design,
-               "--config", str(config.relative_to(ROOT)), "--destination", "current"]
-    result = subprocess.run(command, cwd=ROOT)
-    if result.returncode:
-        return result.returncode
-    result = subprocess.run([*command, "--audit-only"], cwd=ROOT)
-    if result.returncode:
-        return result.returncode
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--all", action="store_true")
+    g.add_argument("--design", action="append")
+    ap.add_argument("--repo-root", default=".")
+    ap.add_argument("--solidcraft")
+    ap.add_argument("--dry-run", action="store_true", help="report stale designs, build nothing")
+    a = ap.parse_args(argv)
+    repo = Path(a.repo_root).resolve()
+    names = designs(repo) if a.all else a.design
+    print("[rebuild] repo={} designs={}".format(repo, names), flush=True)
+    failed = []
+    for d in names:
+        problems = sc_build.audit_dir(repo / "output" / d, repo)
+        if not problems:
+            print("[rebuild] {}: current".format(d), flush=True)
+            continue
+        print("[rebuild] {}: stale ({})".format(d, "; ".join(problems[:3])), flush=True)
+        if a.dry_run:
+            continue
+        cfg = sc_build.default_config(repo, d)
+        print("[rebuild] {}: config {}".format(d, cfg.relative_to(repo)), flush=True)
+        rc = sc_build.main(["--design", d, "--config", str(cfg), "--repo-root", str(repo)]
+                           + (["--solidcraft", a.solidcraft] if a.solidcraft else []))
+        if rc == 0:
+            rc = sc_build.main(["--design", d, "--audit-only", "--repo-root", str(repo)])
+        if rc != 0:
+            failed.append(d)
+    if failed:
+        print("[rebuild] FAILED: {}".format(failed), flush=True)
+        return 1
     return 0
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--all", action="store_true", help="scan every multipart design")
-    args = parser.parse_args()
-    if not args.all:
-        parser.error("--all is required by the VS Code hook")
-
-    failures = 0
-    for design in sorted((ROOT / "designs").iterdir()):
-        if not design.is_dir() or not (design / "parts.json").is_file():
-            continue
-        config = configured_path(design)
-        manifest = ROOT / "output" / design.name / "build_manifest.json"
-        if config is None:
-            print(f"ERROR {design.name}: no installed config and multiple/no configs; build once explicitly.")
-            failures += 1
-            continue
-        stale = not manifest.is_file() or newest_mtime(design) > manifest.stat().st_mtime
-        if stale:
-            print(f"REBUILD {design.name}: design tree is newer than current build")
-            failures += bool(audit(design.name, config))
-        else:
-            print(f"CURRENT {design.name}: {config.relative_to(ROOT)}")
-    return int(bool(failures))
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

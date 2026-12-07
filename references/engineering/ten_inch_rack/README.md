@@ -29,11 +29,12 @@ defaults. In particular:
 - Required conformance matrices, keepout inventories, stack-up reports, and
   revision validation records belong under `designs/<design>/docs/`.
 - The nested companion JSON is a reference baseline, not a direct
-  `scad_build.py` config. Resolve and flatten required scalar values into the
+  `sc_build.py` config. Resolve and flatten required scalar values into the
   design revision config.
-- Do not include the reference SCAD file directly from production geometry.
-  Copy and adapt the applicable helpers under `designs/<design>/src/lib/` so
-  source-tree provenance includes them, and record the source bundle version.
+- The reference SCAD file is an OpenSCAD companion kept byte-for-byte; the host
+  pipeline is SolidCraft. Translate the applicable constants and assertions into
+  the design's SolidCraft parameters and `parts.json` checks so source-tree and
+  parts-manifest provenance include them, and record the source bundle version.
 
 All required `UNKNOWN` values must be resolved before immutable publication.
 

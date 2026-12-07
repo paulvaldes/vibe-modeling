@@ -101,17 +101,17 @@ Before implementing:
 
 1. Update docs/playbooks where future-you will see them first.
 2. Add a short "known failure mode" note if this is likely to recur.
-3. For CAD connectivity failures, follow `playbooks/how_to_design_and_verify_structural_openscad_joins.md` and add named overlap assertions at the construction boundary.
+3. For CAD connectivity failures, follow `playbooks/how_to_design_and_verify_structural_cad_joins.md` and add named overlap checks at the construction boundary.
 
 ### Known CAD Failure Mode: Near But Not Joined
 
-OpenSCAD can render and export geometry that appears visually connected while an intended structural interface has only:
+A CAD tool can build and export geometry that appears visually connected while an intended structural interface has only:
 
 - a shared edge
 - a coplanar face
 - tangent contact
 - a tiny epsilon-sized intersection
-- an overlap removed by a later `difference()`
+- an overlap removed by a later cut
 
 These are structural failures even when the STL is manifold or a slicer accepts it. Diagnose them by inspecting side sections at multiple positions along the seam, checking the named overlap dimensions, and auditing unexpected disconnected positive-volume shells. The minimum structural overlap must be at least the design's minimum wall thickness.
 
@@ -127,8 +127,8 @@ Required diagnosis:
 
 1. Accept only `output/<design>/` for mutable artifacts and managed staging, or
    `revisions/<design>/rev_000N/` for immutable artifacts.
-2. Reject `.scad` probes under `output/` and `revisions/`.
-3. For manifest-driven designs, run `scad_build_all.py --audit-only`.
+2. Reject diagnostic files under `output/` and `revisions/` that a build did not record.
+3. Run `sc_build.py --design <design> --audit-only`.
 4. Compare exact artifact names and counts with `parts.json`.
 5. Verify config, parts-manifest, source-tree, and artifact hashes from
    `build_manifest.json`.
@@ -138,7 +138,7 @@ Required diagnosis:
 
 Follow `playbooks/how_to_recover_missing_stale_or_untrusted_cad_artifacts.md` for
 recovery. For executable, invocation, CGAL, render, or image-generation failures,
-follow `playbooks/troubleshooting_openscad_cli_render_and_export_failures.md`.
+follow `playbooks/troubleshooting_solidcraft_cli_build_and_export_failures.md`.
 
 ### 11) Git Hygiene
 

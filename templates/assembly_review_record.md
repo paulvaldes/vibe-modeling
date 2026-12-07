@@ -3,12 +3,12 @@
 - Design:
 - Candidate revision/config:
 - Product assembly:
-- Source SHA-256:
+- Source tree SHA-256:
 - Config SHA-256:
 - `parts.json` SHA-256:
 - `assembly.json` SHA-256:
 - Review set: compact | full
-- Review manifest:
+- Build manifest (`output/<design>/build_manifest.json`) SHA-256:
 - Reviewer:
 
 ## Canonical Hierarchy

@@ -1,6 +1,6 @@
 # vibe-modeling
 
-A reusable, agentic pipeline for iterating on OpenSCAD 3D models with parameterized configs, numbered revisions, and generated artifacts.
+A reusable, agentic pipeline for iterating on 3D-printable CAD models in SolidCraft, with parameterized configs, automatic checks, numbered revisions, and generated artifacts. (The pipeline was OpenSCAD-based until 2026-12-07; that version remains in Git history.)
 
 This repo is an extraction of the modeling workflow originally developed across many of my projects, especially [DIY-Weather-Satellite-Uplink](https://github.com/cjtrowbridge/DIY-Weather-Satellite-Uplink), and generalized so it can be used for any modeling domain.
 
@@ -32,17 +32,16 @@ host playbooks wholesale. See
 3. Tell the agent what you want to build.
    - Include dimensions, constraints, interfaces, materials, printer/process assumptions, and which artifacts you want (STL, multi-view PNG previews, etc.).
    - Depending on the model you use, you may also be able to include photos with caliper measurements, reference designs, or hand sketches.
-4. Ask the agent to create or modify a design under `designs/`, update a config in `configs/rev_000N.json`, and use the build/revision scripts to iterate.
+4. Ask the agent to create or modify a design under `designs/`, update a config in `configs/rev_000N.json`, and use `scripts/sc_build.py` to iterate.
 5. Review artifacts in `output/`, request changes, and repeat until the model is right.
 
 If the agent follows the included playbooks, it should also document what it changed and preserve checkpoints in `revisions/`.
 
 ## What this gives you
 
-- A standard OpenSCAD project layout (`designs/<design>/...`)
-- JSON-driven parameter sets (`configs/rev_000N.json`)
-- Cross-platform build helpers (Python)
-- Linux convenience wrappers (bash)
+- A standard SolidCraft project layout (`designs/<design>/...`): a JSON command script as the CAD source
+- JSON-driven parameter sets (`configs/rev_000N.json`) applied to named SolidCraft parameters
+- One headless build that models, checks (shells, overhangs, wall thickness, interference, parameter rules), renders and audits every part
 - Numbered revision snapshots (`revisions/<design>/rev_000N/`)
 - Agent playbooks for iterating, debugging, adding designs, and committing changes
 
@@ -65,35 +64,31 @@ If the agent follows the included playbooks, it should also document what it cha
 - `references/`
   - Host operational guidance plus domain packages under `references/engineering/`
 - `scripts/`
-  - `scad_build.py` / `scad_build.sh`: build STL + the full required multi-view PNG set from a config
-  - `scad_build_all.py`: stage, validate, install, and audit every part declared by a design
-  - `validate_cad_assembly_contract.py`: validate multipart hierarchy and printable-leaf coverage
-  - `scad_render_assembly_review.py`: render and audit provenance-bound assembled-design evidence
-  - `scad_new_revision.py` / `scad_new_revision.sh`: publish the next numbered config and immutable revision after candidate verification
+  - `sc_build.py`: build, check, render, install and audit a design with `solidcraft-cli` (`--audit-only`, `--validate-only`)
+  - `rebuild_stale_designs.py`: rebuild and audit every design whose installed output is missing or stale
+  - `sc_publish_revision.py`: copy an audited output to an immutable `revisions/<design>/rev_000N/`
   - `regenerate_plan_indexes.py`: validate plans and deterministically refresh lifecycle indexes
   - `validate_ten_inch_rack_reference.py`: verify the preserved rack bundle, requirement inventory, and companion synchronization
+- `tests/`
+  - `test_sc_build.py`: pipeline regression tests (`python3 -m unittest discover -s tests`)
 - `designs/<design>/`
-  - `src/main.scad`: CLI entrypoint and part selection
-  - `src/*_base.scad` / `src/*_roof.scad` / `src/*_drawer.scad` (optional): direct per-part print entrypoints
-  - `src/lib/defaults.scad`: design defaults
-  - `src/parts/*.scad`: geometry modules
-  - `parts.json` (multi-part designs): authoritative complete-build part IDs and names
-  - `assembly.json` (new or modified multi-part designs): authoritative product/subassembly hierarchy, transforms, interfaces, and review views
-  - `configs/rev_000N.json`: committed parameter sets
+  - `src/<design>.json`: SolidCraft command script, the only geometry source
+  - `parts.json`: authoritative part list (body names), roles, printer, per-part checks, interference and parameter checks
+  - `assembly.json`: product/subassembly hierarchy, interfaces, and assembly review views
+  - `configs/rev_000N.json`: committed parameter sets (`{"revision", "parameters"}`)
   - Designs in this repository: [`delta_table_saw_dust_shroud`](designs/delta_table_saw_dust_shroud/README.md) and `p40_blower_shroud` (kept out of Git on purpose). The original repository's designs were removed on 2026-12-05 and remain in Git history before that change.
 - `output/`
-  - the single mutable destination for printable parts, combined assemblies,
-    review views, probes, sections, manifests, and managed in-progress staging
-    (`output/<design>/`; generated artifacts are committed and pushed). Each
-    design's output is organized:
+  - the single mutable destination for every design's printable parts, coupons,
+    reference parts, renders, assembly review and manifest, plus managed
+    in-progress staging (`output/<design>/`; generated artifacts are committed and
+    pushed). Each design's output is organized:
 
     ```
     output/<design>/
-      build_manifest.json
-      assembly_review_manifest.json   (when an assembly review exists)
-      stl/                            printable and reference STLs
-      renders/<part>/                 that part's preview + 17 named views
-      assembly/                       assembled/exploded review images
+      build_manifest.json             inputs, checks, every artifact's hash
+      stl/                            every part, laid on its print face
+      renders/<part>/                 7 views per part (iso, front, back, left, right, top, bottom)
+      assembly/                       assembly review views and the product 3MF
     ```
 - `revisions/`
   - revision snapshots and artifact checkpoints (generated; committed and pushed)
@@ -150,172 +145,104 @@ Choose and verify split seams through
 
 ## Prerequisites
 
-- Python 3.8+
-- OpenSCAD installed locally
-- Optional: `openscad` on your `PATH`
-  - If not on `PATH`, pass `--openscad-path /path/to/openscad`
+- Python 3.7+ (standard library only)
+- SolidCraft, with `solidcraft-cli` on `PATH` or at `/usr/local/bin/solidcraft-cli`
+  (otherwise pass `--solidcraft /path/to/solidcraft-cli` or set `SOLIDCRAFT_CLI`)
 
 ## Quick start
 
-### 1. Dry-run a single-part design
-
-Python:
+### 1. Validate a design's manifests
 
 ```bash
-python scripts/scad_build.py \
-  --design p40_blower_shroud \
-  --config designs/p40_blower_shroud/configs/<config>.json \
-  --dry-run
+python scripts/sc_build.py --design delta_table_saw_dust_shroud --validate-only
 ```
 
-Linux/macOS wrapper:
+### 2. Build, check, and install the complete artifact set
 
 ```bash
-./scripts/scad_build.sh \
-  --design p40_blower_shroud \
-  --config designs/p40_blower_shroud/configs/<config>.json \
-  --dry-run
-```
-
-### 2. Build artifacts (STL + multi-view PNGs)
-
-```bash
-python scripts/scad_build.py \
-  --design p40_blower_shroud \
-  --config designs/p40_blower_shroud/configs/<config>.json
-```
-
-Artifacts are written to `output/p40_blower_shroud/stl/` and `output/p40_blower_shroud/renders/<part>/`.
-
-### 3. Build and audit a complete multi-part design
-
-Designs with `designs/<design>/parts.json` must use the complete-build command
-when producing the authoritative current artifact set:
-
-```bash
-python scripts/scad_build_all.py \
+python scripts/sc_build.py \
   --design delta_table_saw_dust_shroud \
-  --config designs/delta_table_saw_dust_shroud/configs/rev_0001.json
+  --config designs/delta_table_saw_dust_shroud/configs/rev_0002.json
 ```
 
-The command stages every part inside `output/delta_table_saw_dust_shroud/`, verifies the exact
-expected file set, records hashes and provenance in `build_manifest.json`,
-promotes the set, and removes staging before success.
+The build replays `src/dust_shroud.json` headless with the config's parameters
+and runs every check: shells, build volume, STL overhangs, sampled wall thickness,
+interference, and the `parts.json` parameter checks. It renders each part's 7
+views and the assembly review views, records everything in `build_manifest.json`,
+and swaps the set into `output/delta_table_saw_dust_shroud/` atomically. Any
+failure leaves the previous output untouched. Omit `--config` to reuse the
+installed manifest's config.
 
-Audit an installed build without rendering:
+### 3. Audit an installed build
 
 ```bash
-python scripts/scad_build_all.py \
-  --design delta_table_saw_dust_shroud \
-  --config designs/delta_table_saw_dust_shroud/configs/rev_0001.json \
-  --audit-only
+python scripts/sc_build.py --design delta_table_saw_dust_shroud --audit-only
 ```
+
+The audit fails on missing, extra or altered files, and when the source, config,
+`parts.json` or `assembly.json` changed since the build.
 
 ### VS Code stale-build hook
 
-The `Rebuild stale CAD designs` launch configuration runs the hook directly, so
-the VS Code play button works even when no editor is active. The hook compares
-each multipart design tree with its installed `output/<design>/build_manifest.json`,
-then rebuilds and audits only stale designs through `scad_build_all.py`. The
-default VS Code rebuild therefore installs and audits the complete printable
-manifest only; it does not run the costly CGAL assembly-review set.
-For a design with several configs and no installed manifest, run one explicit
-complete build first so the hook can reuse its config.
-
-Run the supplementary full assembly review deliberately at a release/review
-checkpoint, after the printable build and audit pass:
-
-```bash
-python scripts/scad_render_assembly_review.py --design delta_table_saw_dust_shroud \
-  --config designs/delta_table_saw_dust_shroud/configs/rev_0001.json --set full
-python scripts/scad_render_assembly_review.py --design delta_table_saw_dust_shroud \
-  --config designs/delta_table_saw_dust_shroud/configs/rev_0001.json --set full --audit-only
-```
+The `Rebuild stale CAD designs` launch configuration (and task) runs
+`python scripts/rebuild_stale_designs.py --all`. It audits every design and
+rebuilds and re-audits each one that is stale. Add `--dry-run` to only report.
 
 ### 4. Publish a verified numbered revision
 
-Develop and verify the candidate config under `designs/<design>/configs/` first.
-Run the revision command only when the candidate is ready to become immutable:
+When the candidate in `output/<design>/` has passed every gate:
 
 ```bash
-python scripts/scad_new_revision.py \
-  --design delta_table_saw_dust_shroud \
-  --base-config designs/delta_table_saw_dust_shroud/configs/rev_0002.json
+python scripts/sc_publish_revision.py --design delta_table_saw_dust_shroud
 ```
 
-By default this creates:
+This copies the audited set to `revisions/<design>/<revision>/` and audits the
+copy. It refuses a revision that already exists, because revisions are immutable.
 
-- `designs/delta_table_saw_dust_shroud/configs/rev_0002.json`
-- `revisions/delta_table_saw_dust_shroud/rev_0002/params.json`
-- (when not dry-run) `stl/` and `renders/<part>/` artifacts in the revision folder
+### Editing a design
 
-The example assumes `designs/delta_table_saw_dust_shroud/configs/rev_0002.json` is the already verified
-candidate and `rev_0002` is still unused. `--dry-run` skips OpenSCAD rendering
-but still creates the config and revision files. It is not a read-only preview.
-Never run this command against a revision number that has already been published.
-
-Default PNG outputs, written to `renders/<part>/`, include:
-
-- `<part>.png` (legacy compatibility preview; iso front-right)
-- `<part>_iso_front_right.png`
-- `<part>_iso_front_left.png`
-- `<part>_iso_back_right.png`
-- `<part>_iso_back_left.png`
-- `<part>_iso_bottom_front_right.png`
-- `<part>_iso_bottom_front_left.png`
-- `<part>_iso_bottom_back_right.png`
-- `<part>_iso_bottom_back_left.png`
-- `<part>_inspect_inside_bottom_iso.png` (auto-framed angled inspection from below)
-- `<part>_inspect_inside_bottom_ortho.png` (auto-framed orthographic inspection from below)
-- `<part>_ortho_front.png`
-- `<part>_ortho_right.png`
-- `<part>_ortho_back.png`
-- `<part>_ortho_left.png`
-- `<part>_ortho_top.png`
-- `<part>_ortho_bottom.png`
-
-The build pipeline always renders this full PNG set on every run (plus `<part>.png` legacy preview) and exits non-zero if any expected image is missing.
+Edit `designs/<design>/src/<design>.json` directly, or have the agent drive
+SolidCraft through its MCP tools and copy the commands back into the script.
+`solidcraft-cli eval <script> --params-file <p.json>` prints volumes and bounds for
+a quick check, but only `sc_build.py` output is a deliverable. The command
+reference ships with the CLI: `solidcraft-cli skill solidcraft-modeling reference.md`.
 
 ## Design conventions
 
-- Prefer numeric `part_id` values in JSON configs.
-  - Shell quoting for string defines varies across OS/shells.
-- Keep `main.scad` as the script/CLI entrypoint.
-  - Optional dedicated part entry files are fine for manual printing.
-- Put geometry modules in `src/parts/`.
+- The command script is the only geometry source; every size is a named
+  parameter and every part is a body named exactly as in `parts.json`.
+- Model the product in assembled coordinates; mark print faces with
+  `body.print_face`; make halves and coupons from copies of one owner body.
 - Treat `configs/rev_000N.json` as part of the committed design history.
 - Define each design's `minimum_wall_thickness` and `minimum_structural_overlap`.
 - Require `minimum_structural_overlap >= minimum_wall_thickness` for every intended structural join.
 - Build joins with deliberate positive-volume intersection. Shared faces, shared edges, tangent contact, visual proximity, and epsilon-sized intersections are not structural connections.
 - Require every internal edge, rim, rail, flange, web, bridge, and material strip around or between voids to remain at least `minimum_wall_thickness` wide at its narrowest point.
-- When multiple holes, recesses, or voids cut the same structural member, assert the shortest post-subtraction ligament for every pair that can approach; outer-edge checks alone are not sufficient.
-- Guard structural dimensions with named parameters and `assert()` statements, then inspect section views and disconnected-shell results. A successful render or manifold STL alone is insufficient.
+- When multiple holes, recesses, or voids cut the same structural member, check the shortest post-subtraction ligament for every pair that can approach; outer-edge checks alone are not sufficient.
+- Guard structural dimensions with named parameters and `parts.json` checks, then inspect section views. The build checks shells, wall thickness, overhangs and interference, but a successful build or manifold STL alone does not prove a join.
 - Treat designs as structurally unverified until these checks are recorded for the exact revision/config. Build success does not by itself make a model fabrication-ready.
 - Every post-change summary must report the structural-join review and minimum-edge review as `passed`, `failed`, `unverified`, or `not applicable`.
 - Multi-part designs must declare their authoritative export set in `parts.json`.
-- New or geometry-modified multi-part designs must also declare their primary
-  product assembly and nested logical subassemblies in `assembly.json`.
+- Every design declares its product assembly and logical subassemblies in `assembly.json`.
 - Multipart iteration requires a provenance-matched primary assembly artifact
   reviewed with proxies hidden. Geometry, transform, interface, config, source,
   or manifest changes invalidate the prior review.
-- Every multipart milestone starts with the normal complete build into
-  `output/<design>/`. Audit and review those installed STL/PNG artifacts before
-  rendering the supplementary assembly-review set; its manifest must bind the
-  exact `build_manifest.json` and authoritative STL hashes. The assembly STL,
-  review PNGs, and assembly manifest live in that same output directory.
+- Every milestone starts with the complete build into `output/<design>/`; the
+  assembly review views are rendered in that build and recorded in the same
+  manifest, so they are bound to the exact STL hashes.
 - Product assemblies, logical subassemblies, and printable leaf artifacts are
   distinct. Printer constraints may split a subassembly into more leaves but may
   not silently absorb it into another component.
 - Use only `output/<design>/` for mutable generated artifacts and
   `revisions/<design>/rev_000N/` for immutable generated artifacts.
 - Do not create revision-named directories under `output/`.
-- Completed outputs use the organized `stl/`, `renders/<part>/`, `assembly/` layout, with manifests at the top level, and contain no staging directory or `.scad` file.
+- Completed outputs use the organized `stl/`, `renders/<part>/`, `assembly/` layout, with the manifest at the top level, and contain no staging directory.
 - A complete/current build requires a passing `build_manifest.json` audit.
 - Revision directories are immutable. Create a new revision after geometry or config changes.
 - Generated outputs in `output/` and `revisions/` are committed and pushed; the
   remote artifact set is the project deliverable (user directive, 2026-09-14).
 
-See `playbooks/how_to_design_and_verify_structural_openscad_joins.md` for the mandatory structural geometry contract and verification procedure.
+See `playbooks/how_to_design_and_verify_structural_cad_joins.md` for the mandatory structural geometry contract and verification procedure.
 
 ## Suggested workflow
 
@@ -323,28 +250,28 @@ See `playbooks/how_to_design_and_verify_structural_openscad_joins.md` for the ma
 2. Create the candidate config at `designs/<design>/configs/rev_000N.json`.
 3. Edit source and staged parameters while building mutable current output.
 4. Review targeted sections/coupons and run structural, fit, print-volume, and complete-manifest gates.
-5. Publish the verified immutable config/revision with `scad_new_revision.py`.
-6. Audit current and immutable artifacts, record provenance, and commit source/config/docs—not generated outputs.
+5. Publish the verified revision with `sc_publish_revision.py`.
+6. Commit source, config, docs, and the generated outputs (the remote artifact set is the deliverable).
 
-See `playbooks/how_to_iterate_openscad_designs.md` for the full workflow.
+See `playbooks/how_to_iterate_solidcraft_designs.md` for the full workflow.
 
 ## CAD playbook coverage
 
 The playbook set now separates the major CAD responsibilities that were formerly
 embedded in one-off design notes:
 
-- revision publication, complete-manifest builds, manifest editing, and legacy migration;
+- revision publication, complete builds, manifest editing, and OpenSCAD-to-SolidCraft migration;
 - structural review, sections/probes, provenance records, and build-automation changes;
 - reference measurement, tolerance stacks, coupons, and physical-print feedback;
 - split printing, fasteners, moving assemblies, orientation, supports, and build volume;
-- OpenSCAD troubleshooting, artifact recovery, reference geometry, and design-plan migration.
+- SolidCraft CLI troubleshooting, artifact recovery, reference geometry, and design-plan migration.
 
 `AGENTS.md` contains the authoritative per-file playbook index.
 
 ## Designs
 
 - [`designs/delta_table_saw_dust_shroud/`](designs/delta_table_saw_dust_shroud/README.md)
-  - Two-half glued dust shroud for a Delta table saw's 15.25 x 4.5 in side opening: a screw-on saw flange lofting to a 4 in port with a 12-pocket magnetic flange, a matching magnetic hose-cuff flange, and three fit-test coupons; sized for a Bambu Lab P1S; mutable `rev_0001` candidate pending coupon prints
+  - Two-half glued dust shroud for a Delta table saw's 15.25 x 4.5 in side opening: a screw-on saw flange lofting to a 4 in port with a 12-pocket magnetic flange, a matching magnetic hose-cuff flange, and three fit-test coupons; sized for a Bambu Lab P1S; mutable `rev_0002` candidate pending coupon prints
 - `designs/p40_blower_shroud/`
-  - User design kept out of Git through `.git/info/exclude`; its design and output files are never committed.
+  - Tesla P40 blower duct (`rev_0005`). User design kept out of Git through `.git/info/exclude`; its design, output and revision files are never committed.
 - Generated artifacts are committed and pushed under `output/` and `revisions/`; source and configs remain the canonical committed record

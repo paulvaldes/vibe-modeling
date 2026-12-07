@@ -15,7 +15,7 @@ load-verified.
 The governing workflow for selecting a split and verifying the reassembled
 product is `playbooks/how_to_design_split_print_parts_and_verify_reassembly.md`.
 The structural requirements for the printed members are governed by
-`playbooks/how_to_design_and_verify_structural_openscad_joins.md`.
+`playbooks/how_to_design_and_verify_structural_cad_joins.md`.
 
 ## Name and Intent
 

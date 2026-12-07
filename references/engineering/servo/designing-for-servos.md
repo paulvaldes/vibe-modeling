@@ -1,5 +1,10 @@
 # MG996R Servo Body Mounts, Screw Bosses, and Clearance Voids for Agentic OpenSCAD Designs
 
+> **Host note (2026-12-07):** this repository now models in SolidCraft. The dimensions, clearances, and rules here
+> are tool-independent. Treat the OpenSCAD snippets as pseudocode: implement each module as SolidCraft command-script
+> features with named parameters, and each `assert()` as a `parts.json` check
+> (`playbooks/how_to_migrate_openscad_designs_to_solidcraft.md`).
+
 Technical reference for `vibe-modeling` projects that need to design printed structures that hold an MG996R-compatible standard hobby servo while leaving correct clearance for the output shaft, servo horn, attached moving part, screw mounts, and wiring.
 
 ## 1. Purpose

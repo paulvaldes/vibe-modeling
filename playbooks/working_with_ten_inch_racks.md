@@ -37,7 +37,7 @@ traceable conformance evidence.
    - The nested reference JSON is not a build config. Flatten resolved scalar
      parameters into `designs/<design>/configs/rev_000N.json` and record
      `rack_spec_version`.
-   - Copy and adapt applicable SCAD helpers into `designs/<design>/src/lib/` so
+   - Translate applicable reference SCAD helpers into named SolidCraft parameters and `parts.json` checks so
      build provenance hashes them. Do not import production code from `references/`.
 5. **Model semantic envelopes**
    - Use the canonical X/Y/Z datums, U hole sequence, explicit depth class,

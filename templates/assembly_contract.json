@@ -1,69 +1,21 @@
 {
-  "schema_version": 1,
-  "primary_assembly": "product_assembly",
-  "review_dispatch_id": 90,
-  "assemblies": [
-    {
-      "assembly_id": "product_assembly",
-      "role": "product",
-      "members": [
-        {
-          "assembly_id": "primary_subassembly",
-          "transform": {
-            "translate": [0, 0, 0],
-            "rotate": [0, 0, 0]
-          }
-        }
-      ]
-    },
-    {
-      "assembly_id": "primary_subassembly",
-      "role": "replace_with_role",
-      "members": [
-        {
-          "part_id": 1,
-          "transform": {
-            "translate": [0, 0, 0],
-            "rotate": [0, 0, 0]
-          }
-        }
-      ]
-    }
-  ],
-  "interfaces": [
-    {
-      "interface_id": "primary_interface",
-      "owner_assembly": "primary_subassembly",
-      "type": "structural_mount",
-      "split_policy": "intentionally_terminated",
-      "local_frame": {
-        "translate": [0, 0, 0],
-        "rotate": [0, 0, 0]
-      },
-      "engages_parts": ["replace_with_parts_manifest_name"]
-    }
-  ],
-  "views": [
-    {
-      "name": "front",
-      "projection": "o",
-      "camera": [0, 0, 0, 90, 0, 0, 800],
-      "assembly_view": "product",
-      "assembly_view_id": 0,
-      "show_proxies": false
-    },
-    {
-      "name": "isometric",
-      "projection": "p",
-      "camera": [0, 0, 0, 55, 0, 25, 800],
-      "assembly_view": "product",
-      "assembly_view_id": 0,
-      "show_proxies": false
-    }
-  ],
-  "view_sets": {
-    "compact": ["front", "isometric"],
-    "full": ["front", "isometric"]
-  },
-  "geometry_exports": []
+ "schema": "solidcraft-assembly/1",
+ "product": "product_assembly",
+ "assemblies": [
+  {"name": "product_assembly", "subassemblies": ["primary_subassembly"]},
+  {"name": "primary_subassembly", "parts": ["replace_with_parts_json_name", "replace_with_reference_part"]},
+  {"name": "fit_coupon_set", "parts": ["replace_with_coupon_part"]}
+ ],
+ "exclude_from_product": ["replace_with_coupon_part", "replace_with_reference_part"],
+ "interfaces": [
+  {"name": "primary_interface", "parts": ["replace_with_parts_json_name", "replace_with_reference_part"],
+   "split_policy": "intentionally_terminated", "note": "what mates, clearance, ownership"}
+ ],
+ "views": [
+  {"name": "installed_iso", "view": "iso", "show": ["replace_with_parts_json_name", "replace_with_reference_part"],
+   "styles": {"replace_with_reference_part": "opacity=0.4"}},
+  {"name": "exploded_iso", "view": "iso", "show": ["replace_with_parts_json_name"],
+   "explode": {"replace_with_parts_json_name": [0, 0, 50]}},
+  {"name": "section_x0", "view": "right", "show": ["replace_with_parts_json_name"], "section": "x=0"}
+ ]
 }

@@ -19,7 +19,7 @@ source, config, manifest, artifacts, measurements, and known limitations.
 7. Build destination and expected/actual STL, PNG, and total counts.
 8. `build_manifest.json` audit and config/source/artifact provenance results.
 9. For multipart designs, canonical hierarchy result, `assembly.json` hash,
-   `assembly_review_manifest.json` audit, expected/actual review artifacts,
+   `build_manifest.json` audit (assembly views included), expected/actual review artifacts,
    agent findings, and exact assembly approval state.
 10. Physical coupon or print evidence, including material, printer/profile, and
    measured deviations when used.

@@ -14,7 +14,7 @@ orphan dispatch cases, stale artifacts, or ambiguous part identities.
 2. Classify the change as add, rename, ID change, geometry-only change, or remove.
 3. Preserve existing `part_id` and name pairs unless an explicit migration
    requires breaking compatibility. Never recycle a retired ID silently.
-4. Update `parts.json`, `main.scad` dispatch, defaults/config dependencies, and
+4. Update `parts.json`, the body names in the command script, config parameters, and
    design documentation in one checkpoint.
 5. Decide whether mockups, cutters, and assembly previews are printable exports;
    apply the reference-geometry playbook before listing them.

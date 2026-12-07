@@ -1,6 +1,7 @@
 # Project Overview and Agent Guidelines
 
-This repository is a reusable OpenSCAD modeling pipeline. Documentation, plans,
+This repository is a reusable SolidCraft CAD modeling pipeline (OpenSCAD was
+retired on 2026-12-07; it remains in Git history). Documentation, plans,
 and playbooks are executable workflow policy.
 
 ## 1. Policy Layers and Precedence
@@ -107,17 +108,17 @@ When working in Git:
 - `playbooks/how_to_create_a_new_playbook.md` - Create a repeatable operational playbook.
 - `playbooks/debugging_changes_that_lead_to_errors.md` - Diagnose failures through evidence and controlled experiments.
 - `playbooks/how_to_use_downtime_to_improve_the_framework.md` - Produce report-only maintenance recommendations.
-- `playbooks/how_to_iterate_openscad_designs.md` - Iterate, build, and revise OpenSCAD designs.
+- `playbooks/how_to_iterate_solidcraft_designs.md` - Iterate, build, and revise SolidCraft command-script designs.
 - `playbooks/how_to_add_a_new_cad_design.md` - Add a design using shared folder conventions.
 - `playbooks/how_to_define_and_verify_canonical_product_decomposition.md` - Lock product, subassembly, and printable-leaf ownership before modeling.
 - `playbooks/how_to_create_and_review_multipart_assembly_artifacts.md` - Render, audit, and review provenance-bound multipart assemblies throughout iteration.
-- `playbooks/how_to_design_and_verify_structural_openscad_joins.md` - Verify structural overlap, connectivity, and material width.
-- `playbooks/how_to_create_verify_and_publish_immutable_openscad_revisions.md` - Develop mutable candidates and publish verified immutable revisions.
-- `playbooks/how_to_build_install_and_audit_manifest_driven_openscad_designs.md` - Build and audit complete manifest artifact sets.
+- `playbooks/how_to_design_and_verify_structural_cad_joins.md` - Verify structural overlap, connectivity, and material width.
+- `playbooks/how_to_create_verify_and_publish_immutable_cad_revisions.md` - Develop mutable candidates and publish verified immutable revisions.
+- `playbooks/how_to_build_install_and_audit_solidcraft_designs.md` - Build, check, install, and audit complete manifest artifact sets.
 - `playbooks/how_to_add_change_or_remove_parts_from_a_design_manifest.md` - Safely change authoritative part identities and counts.
-- `playbooks/how_to_migrate_legacy_openscad_designs_to_current_governance.md` - Bring legacy designs into current layout and governance truthfully.
+- `playbooks/how_to_migrate_openscad_designs_to_solidcraft.md` - Convert an OpenSCAD design into a governed SolidCraft design truthfully.
 - `playbooks/how_to_review_cad_changes_for_risk_and_regression.md` - Review CAD diffs and downstream consumers for regressions.
-- `playbooks/how_to_create_and_use_openscad_sections_probes_and_crops.md` - Produce governed temporary inspection geometry.
+- `playbooks/how_to_create_and_use_cad_sections_probes_and_crops.md` - Produce governed section views, probes, and diagnostic crops.
 - `playbooks/how_to_record_cad_verification_and_artifact_provenance.md` - Record reproducible structural and artifact evidence.
 - `playbooks/how_to_modify_and_regression_test_cad_build_automation.md` - Protect build-script CLI, safety, and provenance contracts.
 - `playbooks/how_to_model_real_world_interfaces_from_photos_and_measurements.md` - Convert incomplete physical references into explicit parametric assumptions.
@@ -129,7 +130,7 @@ When working in Git:
 - `playbooks/how_to_design_and_verify_fasteners_mounting_bosses_and_recesses.md` - Verify complete hardware, boss, and tool envelopes.
 - `playbooks/how_to_design_and_verify_mating_sliding_and_moving_parts.md` - Verify installation and swept envelopes for moving assemblies.
 - `playbooks/how_to_verify_print_orientation_supports_and_build_volume.md` - Validate transformed bounds, orientation, supports, and layer behavior.
-- `playbooks/troubleshooting_openscad_cli_render_and_export_failures.md` - Diagnose toolchain, CGAL, render, and export failures.
+- `playbooks/troubleshooting_solidcraft_cli_build_and_export_failures.md` - Diagnose solidcraft-cli, feature, check, snapshot, and export failures.
 - `playbooks/how_to_recover_missing_stale_or_untrusted_cad_artifacts.md` - Rebuild governed outputs without mixing or rewriting revisions.
 - `playbooks/how_to_manage_reference_mockups_and_non_printable_geometry.md` - Classify printable, reference, preview, cutter, and probe geometry.
 - `playbooks/how_to_migrate_design_todos_and_revision_plans_into_host_plans.md` - Move unfinished design work into the host plan lifecycle.
@@ -163,7 +164,7 @@ Templates:
 - `templates/submodule_update_synthesis_report.md` - Three-way framework update decisions.
 - `templates/daily_journal_entry.md` - Journal ownership and checkpoint fields.
 - `templates/downtime_report.md` - Report-only maintenance findings.
-- `templates/assembly_contract.json` - Starting hierarchy, interface, view, and geometry-export contract for multipart CAD.
+- `templates/assembly_contract.json` - Starting `assembly.json` (solidcraft-assembly/1): hierarchy, interfaces, and review views.
 - `templates/assembly_review_record.md` - Findings-first, provenance-bound multipart review record.
 
 ## 8. Project Organization
@@ -178,7 +179,7 @@ Keep the documented repository layout synchronized with `README.md`:
 - `playbooks/`, `templates/`: host-managed workflows and templates.
 - `references/`: operational guidance and engineering material namespaced under `references/engineering/`.
 - `scripts/`: automation, including CAD tools.
-- `designs/`: committed OpenSCAD source and configs.
+- `designs/`: committed SolidCraft command-script source, part manifests, assembly contracts, and configs.
 - `output/`: generated current/scratch outputs.
 - `revisions/`: generated numbered snapshots.
 - `docs/`: supplemental artifacts.
@@ -187,71 +188,85 @@ Designs in this repository (user directive 2026-12-05: the original repository's
 designs were removed; they remain in Git history before this change):
 
 - `designs/delta_table_saw_dust_shroud/README.md` - two-half glued table-saw dust
-  shroud with a magnetic 4 in hose flange; mutable `rev_0001` candidate governed by
+  shroud with a magnetic 4 in hose flange; mutable `rev_0002` candidate governed by
   `plans/current/2026-12-05-16-12-56_delta-table-saw-dust-shroud.md`.
 - `designs/p40_blower_shroud/` - user design kept out of Git on purpose through
-  `.git/info/exclude`; never stage or commit its design or output files.
+  `.git/info/exclude` (design, output, and revisions); never stage or commit its
+  files. Current candidate `rev_0005`.
+
+Every design has this source layout:
+
+```
+designs/<design>/
+  README.md        design intent, dimensions, print and assembly notes
+  parts.json       part manifest (schema solidcraft-parts/1): parts, roles, printer,
+                   per-part checks, interference checks, parameter checks
+  assembly.json    product hierarchy, interfaces, review views (solidcraft-assembly/1)
+  configs/rev_000N.json   {"revision": "rev_000N", "parameters": {NAME: EXPR}}
+  src/<design>.json       SolidCraft command script: the CAD source
+```
+
+The command script is the only geometry source. Every size is a named SolidCraft
+parameter, a config overrides parameters by name (`--params-file`), and each part is
+a body whose name equals its `parts.json` name. Edit the script directly or through
+the SolidCraft MCP tools, then rebuild; never commit a design whose script does not
+replay headless. The modeling guide ships with the CLI:
+`solidcraft-cli skill solidcraft-modeling reference.md` (command shapes, sketch
+planes, loft pairing, booleans, traps).
 
 Artifact directory names are fixed:
 
 - `output/<design>/` is the only mutable artifact destination. It contains
-  printable parts, combined assemblies, review renders, sections, probes,
-  coupons, manifests, and managed staging while a command is active.
+  printable parts, reference parts, coupons, renders, the assembly review, the
+  manifest, and managed staging while a command is active.
 - `revisions/<design>/rev_000N/` is the only numbered revision destination.
 - Never create `output/<design>_rev_000N/` or another ad hoc artifact directory.
-- Managed staging or probe source must remain under `output/<design>/` and be
-  removed before success. A completed output contains no staging and no `.scad`
-  files, and is organized into fixed subfolders (user directive, 2026-12-05):
+- Managed staging must remain under `output/<design>/` and be removed before
+  success. A completed output contains no staging and is organized into fixed
+  subfolders (user directive, 2026-12-05):
 
   ```
   output/<design>/                   (same under revisions/<design>/rev_000N/)
     build_manifest.json
-    assembly_review_manifest.json    (when an assembly review exists)
-    stl/<part>_rev_000N.stl          (printable and reference parts)
-    renders/<part>/<part>_rev_000N[_<view>].png
-    assembly/<assembly review PNG/STL files>
+    stl/<part>_<rev>.stl             (every part, laid on its print face)
+    renders/<part>/<part>_<rev>_<view>.png   (iso, front, back, left, right, top, bottom)
+    assembly/<design>_<rev>_<view>.png       (assembly.json review views)
+    assembly/<design>_<rev>_assembly.3mf     (the assembled product)
   ```
 
-  Manifests record each artifact by its POSIX path relative to the design output
-  directory. Only `stl/`, `renders/<part>/`, and `assembly/` may hold artifacts;
-  the manifests sit at the top level. Older manifests that record flat names still
-  audit until the design is rebuilt.
+  The manifest records each artifact by its POSIX path relative to the design
+  output directory. Only `stl/`, `renders/<part>/`, and `assembly/` may hold
+  artifacts.
 - Generated artifacts in `output/` and `revisions/` MUST be committed and pushed;
   the remote artifact set is the project deliverable (user directive, 2026-09-14).
 
-For multi-part designs with `designs/<design>/parts.json`, use
-`scripts/scad_build_all.py`. A directory is not a complete/current build unless
-its `build_manifest.json` passes `--audit-only`.
+Build every design with `scripts/sc_build.py --design <design> [--config <config>]`.
+It replays the command script headless with `solidcraft-cli`, measures and checks
+every part, renders every view, and atomically installs `output/<design>/`. A
+directory is not a complete, current build unless
+`scripts/sc_build.py --design <design> --audit-only` passes. The audit also fails
+when the source, config, `parts.json`, or `assembly.json` changed after the build.
 
 The VS Code launch task "Rebuild stale CAD designs" runs
 `python scripts/rebuild_stale_designs.py --all`, the governed automatic build
-pipeline. Use it to rebuild updated designs; do not hand-run OpenSCAD or
-otherwise chase build/verification details. It rebuilds and audits only
-multi-part designs (those with `designs/<design>/parts.json`), and only while the
-design tree is newer than the installed `output/<design>/build_manifest.json`. Its
-config choice comes from that installed manifest's `config.path` (single-config
-directory as fallback). Single-part designs (no `parts.json`) are outside its
-scope and are built explicitly with
-`scripts/scad_build.py --design <design> --config <config>`.
+pipeline. Use it to rebuild updated designs; do not hand-run `solidcraft-cli` for
+deliverables or otherwise chase build and verification details. It rebuilds every
+design whose audit fails, using the config recorded in its installed manifest (the
+newest `configs/rev_*.json` when there is none), and audits the result.
 
-New or geometry-modified multipart designs must also declare
-`designs/<design>/assembly.json`, pass
-`scripts/validate_cad_assembly_contract.py`, and produce a reviewed
-`output/<design>/assembly_review_manifest.json`. The product
-assembly and its logical subassemblies are distinct from printable leaf parts.
-Every architecture-affecting change invalidates the prior assembly review.
-Untouched legacy multipart designs must be labeled `legacy_assembly_unverified`
-until migrated through an approved plan.
+Every design declares `assembly.json`; `sc_build.py --validate-only` checks it
+against `parts.json`. The product assembly and its logical subassemblies are
+distinct from printable leaf parts, and every part must belong to an assembly. The
+assembly review views are built in the same run as the parts and recorded in the
+same manifest, so they are always bound to the exact STL hashes. Every
+architecture-affecting change invalidates the prior review: rebuild and review it
+again.
 
-At every blockout, detail, or release review gate, run the normal complete
-manifest pipeline first: build and atomically install `output/<design>/`, pass
-`scad_build_all.py --audit-only`, and review the exact installed STL and PNG
-artifacts. Only then generate the supplementary assembly review into that same
-design output directory, which must
-record and audit the current `build_manifest.json` hash and every authoritative
-STL hash. A source-only render, dry run, or preview created before the complete
-build is diagnostic evidence only and can never satisfy an
-artifact, assembly, approval, or completion gate.
+At every blockout, detail, or release review gate, run the complete build first,
+pass `--audit-only`, and review the exact installed STL and PNG artifacts. A
+`--skip-renders` build, an MCP session screenshot, or any preview made outside the
+complete build is diagnostic evidence only and can never satisfy an artifact,
+assembly, approval, or completion gate.
 
 ## 9. Logging and Debugging
 
@@ -269,7 +284,7 @@ These rules apply unless a design documents stricter requirements:
   named minimum overlap. Coplanar faces, shared edges, tangent contact, visual
   proximity, and numerical epsilon overlaps are not structural joins.
 - Structural overlap must continue across the full seam and survive subsequent
-  `difference()` operations.
+  cut operations.
 - The remaining load path or throat at a join must not be thinner than
   `minimum_wall_thickness`.
 - No internal edge, rim, rail, flange, web, bridge, land, or material strip may
@@ -279,13 +294,19 @@ These rules apply unless a design documents stricter requirements:
 - Fastener holes, recesses, chamfers, and other subtractions must preserve the
   minimum internal edge margin.
 - For multiple cuts in one structural member, inventory every pair whose projected
-  bounds approach or overlap and assert each post-subtraction ligament. Outer-edge
+  bounds approach or overlap and check each post-subtraction ligament. Outer-edge
   checks alone are insufficient.
 - Every spanning rail, web, flange, bridge, frame member, or panel must declare
   support endpoints and connection types. Require two verified supports or an
   explicit verified cantilever load case. Coplanar ends at a part seam fail.
-- Use named dimensions and `assert()` statements. Do not rely on coordinates that
-  merely appear to meet.
+- Use named SolidCraft parameters and `parts.json` parameter checks (they replace
+  OpenSCAD `assert()`; the build fails when one fails). Do not rely on coordinates
+  that merely appear to meet.
+- Each part's `thickness_min` is checked against SolidCraft's sampled wall
+  thickness. Record why in `thickness_note` whenever it is set below
+  `minimum_wall_thickness` (for example, samples on magnet-pocket rims).
+- Overhangs are checked on the exported STL in print orientation. Allow bridges
+  only with `overhang_allow_mm2` and an `overhang_note` that names them.
 - A successful render or manifold STL does not prove structural overlap. Perform
   required sectional and connectivity checks.
 - Identify intentionally separate parts and decorative disconnected geometry.
@@ -304,13 +325,16 @@ These rules apply unless a design documents stricter requirements:
   directories allowed are the ones that hold recorded artifacts. Recorded paths must be relative,
   must not contain `..`, and must start with an allowed subfolder.
 - Reject missing, unexpected, duplicate, stale, or hash-mismatched artifacts.
-- Record config, parts-manifest, OpenSCAD source-tree, Git, and artifact hashes in
+- Record config, parts-manifest, assembly-contract, source-tree, build-script, Git,
+  SolidCraft version, resolved parameters, check results, and artifact hashes in
   `build_manifest.json`.
 - Numbered revisions are immutable; geometry or config changes require a new one.
 - Revision-like filenames are not provenance. A passing manifest audit is.
-- Single-part builds are partial and must not be represented as complete outputs.
+- `--skip-renders` builds are partial and must not be represented as complete outputs.
 - Artifact review order is mandatory: complete build, installed-output audit,
-  review of the installed artifacts, then artifact-bound assembly review.
+  then review of the installed part and assembly artifacts.
+- Publish a revision only with `scripts/sc_publish_revision.py`, which audits the
+  output, copies it to `revisions/<design>/rev_000N/`, and audits the copy.
 
 ## 12. Completion Summary Requirements
 
@@ -323,7 +347,7 @@ Every final task summary must include:
 
 When CAD artifacts were built, also report:
 
-- Build scope: single part or complete manifest.
+- Build scope: complete or `complete_without_renders`.
 - Exact destination.
 - Expected and actual STL/PNG counts.
 - Artifact audit result.

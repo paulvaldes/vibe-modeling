@@ -15,39 +15,46 @@ the adoption policy in the canonical-product-decomposition playbook.
 
 ## Assembly Contract
 
-Create `designs/<design>/assembly.json` using the supported schema. It must
-declare:
+Create `designs/<design>/assembly.json` (schema `solidcraft-assembly/1`, starting
+from `templates/assembly_contract.json`). It declares:
 
-- the primary product assembly;
-- nested logical subassemblies and printable leaves;
-- `parts.json` dispatch IDs for every printable leaf;
-- assembly transforms and local interface coordinate frames;
-- interface ownership and split policies;
-- independently classified reference proxies;
-- required review views and sections;
-- the OpenSCAD assembly-review dispatch.
+- `product`, the primary product assembly name;
+- `assemblies`, each with `parts` (printable leaves and reference bodies) and
+  `subassemblies`. Every `parts.json` part must appear in an assembly;
+- `exclude_from_product`, the parts left out of the product 3MF (coupons and
+  reference bodies);
+- `interfaces`: name, `parts`, `split_policy` (`continuous_across_seam`,
+  `left_owned`, `right_owned`, `separate_bridge`, `intentionally_terminated`) and a
+  `note` saying what the interface is;
+- `views`: name, `view` (iso, front, back, left, right, top, bottom), `show` (the parts
+  drawn), and optionally:
+  - `explode`, with per-part translation vectors in mm;
+  - `styles`, with a per-part `opacity=..,color=#rrggbb`;
+  - `section`, a world plane such as `x=30` (see the sections playbook).
 
-Each review view carries both a readable `assembly_view` name and a stable
-non-negative `assembly_view_id`. Pass the numeric ID to OpenSCAD for dispatch;
-do not depend on quoted command-line strings surviving every host shell.
+Parts are modeled in assembled coordinates in the one command script, so the
+installed pose needs no separate transform. Print orientation comes from each
+body's print face. Coupons are parked beside the product.
 
 `parts.json` remains authoritative for printable exports. `assembly.json` is
-authoritative for product identity, hierarchy, and assembled review.
+authoritative for product identity, hierarchy, interfaces, and assembled review.
 
 ## Mandatory Artifact-First Order
 
-An assembly review supplements the normal build pipeline; it does not replace
-it. At every blockout, detailed-geometry, and release milestone:
+`scripts/sc_build.py` renders the assembly review views in the same run that
+exports the STLs, and records them in the same `build_manifest.json`. The review
+is therefore always bound to the exact STL hashes. At every blockout,
+detailed-geometry, and release milestone:
 
-1. Build the complete `parts.json` manifest with `scad_build_all.py`.
-2. Atomically install and audit `output/<design>/`.
-3. Review the exact installed STL and PNG artifacts.
-4. Generate the assembly review only after its manifest is bound to the current
-   `build_manifest.json` hash and every authoritative installed STL hash.
-5. Audit both manifests and then request milestone approval.
+1. Run the complete build with `sc_build.py`, which installs atomically.
+2. Pass `sc_build.py --audit-only`.
+3. Review the installed part STLs and PNGs, then the `assembly/` views and the
+   product 3MF.
+4. Then request milestone approval.
 
-A source-only render, dry run, or pre-build assembly made before step 1 is diagnostic
-only. It cannot pass a blockout, assembly, approval, or completion gate.
+An MCP session screenshot, a `--skip-renders` build, or any preview made outside
+the complete build is diagnostic only. It cannot pass a blockout, assembly,
+approval, or completion gate.
 
 ## Required Review Sets
 
@@ -83,11 +90,10 @@ Opaque proxies must never conceal printable geometry in the printable-only set.
    source declarations.
 7. Render and review the full set at blockout, detailed-geometry, and mutable or
    immutable release milestones.
-8. Write `output/<design>/assembly_review_manifest.json` with the current complete-build
-   manifest hash, authoritative installed STL hashes, exact review artifact names
-   and hashes, plus config, parts-manifest, assembly-contract, source-tree, Git,
-   and artifact provenance.
-9. Audit the manifest and reject missing, unexpected, duplicate, stale, or
+8. Confirm `build_manifest.json` records the review views beside the part
+   artifacts, with config, parts-manifest, assembly-contract, source-tree, Git
+   and artifact hashes.
+9. Run `--audit-only`, which rejects missing, unexpected, duplicate, stale or
    hash-mismatched evidence.
 
 ## Invalidation
@@ -102,8 +108,8 @@ approval requires the complete set.
 Do not accept Boolean fields such as `spans_seam: true` as evidence. When
 machine-verifiable, derive actual bounds, mounting locations, contact or
 engagement, clearances, collision state, and shell connectivity from exported
-geometry and assembled transforms. Require construction assertions and exported
-evidence to agree.
+geometry and assembled transforms. Require `parts.json` checks and exported evidence to agree. Use zero-volume
+`interference` checks against reference bodies for keep-outs and collisions.
 
 ## Review Result
 
@@ -124,7 +130,7 @@ readiness and immutable publication.
 
 ## Verification
 
-- The review manifest matches the exact reviewed inputs and files.
+- The build manifest matches the exact reviewed inputs and files.
 - Printable-only views expose all product geometry without proxy obstruction.
 - Every logical subassembly is visible and coherent in isolation.
 - No finding is dismissed because a render, STL, or build audit passed.

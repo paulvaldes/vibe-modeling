@@ -1,0 +1,1760 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "minimum_wall_thickness",
+    "expression": "3 mm",
+    "comment": "AGENTS.md section 10"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "minimum_structural_overlap",
+    "expression": "3 mm",
+    "comment": "AGENTS.md section 10"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "opening_l",
+    "expression": "15.25 in",
+    "comment": "saw opening, the hole itself (user)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "opening_w",
+    "expression": "4.5 in",
+    "comment": "saw opening, the hole itself (user)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "port_d",
+    "expression": "4 in",
+    "comment": "port bore = 4 in hose standard"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "loft_depth",
+    "expression": "165 mm",
+    "comment": "saw panel to the top of the transition"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3 mm",
+    "comment": "wall at right angles to the loft surface"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_margin",
+    "expression": "20 mm",
+    "comment": "saw flange beyond the hole"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_t",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_d",
+    "expression": "4.5 mm",
+    "comment": "#8 / 4.2 mm self-tapper clearance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_inset",
+    "expression": "12 mm",
+    "comment": "hole centre from the hole edge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_x1",
+    "expression": "30 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_x2",
+    "expression": "110 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_x3",
+    "expression": "180 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "collar_len",
+    "expression": "30 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "port_flange_d",
+    "expression": "150 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "port_flange_t",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "3 mm",
+    "comment": "registration lip above the port face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_d",
+    "expression": "5.2 mm",
+    "comment": "5 mm magnet + 0.2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_depth",
+    "expression": "2.2 mm",
+    "comment": "2 mm magnet + 0.2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_count",
+    "expression": "12",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_circle_d",
+    "expression": "130 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_start",
+    "expression": "15 deg"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seam_land_half_w",
+    "expression": "12 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seam_land_proud",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seam_pad_h",
+    "expression": "9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "2 mm",
+    "comment": "1.75 mm filament pins"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_depth",
+    "expression": "8.5 mm",
+    "comment": "per half"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_mid_z",
+    "expression": "80 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hose_flange_t",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_clearance",
+    "expression": "0.3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cuff_len",
+    "expression": "60 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cuff_od_base",
+    "expression": "101.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cuff_od_tip",
+    "expression": "100 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cuff_bore",
+    "expression": "94 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupon_sector",
+    "expression": "60 deg"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupon_port_keep",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cuff_coupon_len",
+    "expression": "25 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mockup_margin",
+    "expression": "55.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupon_park_x",
+    "expression": "350 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "run",
+    "expression": "sqrt((opening_l/2 - port_d/2*cos(45 deg))^2 + (opening_w/2 - port_d/2*sin(45 deg))^2)",
+    "comment": "steepest (corner) run of the loft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "off",
+    "expression": "wall / cos(atan(run / loft_depth))",
+    "comment": "horizontal wall offset for a perpendicular wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "port_top",
+    "expression": "loft_depth + collar_len"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "collar_od",
+    "expression": "port_d + 2*wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chamfer_h",
+    "expression": "(port_flange_d - collar_od)/2",
+    "comment": "45 degree underside chamfer"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "recess_d",
+    "expression": "collar_od + 2*lip_clearance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "recess_depth",
+    "expression": "lip_h + lip_clearance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_l",
+    "expression": "opening_l + 2*flange_margin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_w",
+    "expression": "opening_w + 2*flange_margin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_y",
+    "expression": "opening_w/2 + screw_inset"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_xe",
+    "expression": "opening_l/2 + screw_inset"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_y1",
+    "expression": "opening_w/2 + off + 2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_y2",
+    "expression": "opening_w/2 + (port_d/2 - opening_w/2)*pin_mid_z/loft_depth + (off + seam_land_proud)/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_y3",
+    "expression": "(collar_od/2 + magnet_circle_d/2 - magnet_d/2)/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_z1",
+    "expression": "seam_pad_h/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_z3",
+    "expression": "port_top - port_flange_t + 1 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "0",
+    "name": "MouthOuter"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(opening_l/2 + off)",
+      "-(opening_w/2 + off)"
+     ],
+     [
+      "opening_l/2 + off",
+      "-(opening_w/2 + off)"
+     ],
+     [
+      "opening_l/2 + off",
+      "opening_w/2 + off"
+     ],
+     [
+      "-(opening_l/2 + off)",
+      "opening_w/2 + off"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "loft_depth",
+    "name": "PortOuter"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": [
+     "(port_d/2 + off)*sqrt(2)/2",
+     "-(port_d/2 + off)*sqrt(2)/2"
+    ],
+    "end": [
+     "(port_d/2 + off)*sqrt(2)/2",
+     "(port_d/2 + off)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a1.end",
+    "end": [
+     "-(port_d/2 + off)*sqrt(2)/2",
+     "(port_d/2 + off)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a2.end",
+    "end": [
+     "-(port_d/2 + off)*sqrt(2)/2",
+     "-(port_d/2 + off)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a3.end",
+    "end": "a1.start"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "MouthOuter"
+     },
+     {
+      "sketch": "PortOuter"
+     }
+    ],
+    "name": "TransitionOuter",
+    "body_name": "Shroud"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "flange_l",
+    "width": "flange_w",
+    "height": "flange_t",
+    "center": [
+     0,
+     0,
+     "flange_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "SawFlange"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "collar_od",
+    "height": "collar_len + minimum_structural_overlap",
+    "base": [
+     0,
+     0,
+     "loft_depth - minimum_structural_overlap"
+    ],
+    "operation": "join",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Collar"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "collar_od/2",
+    "top_radius": "port_flange_d/2",
+    "height": "chamfer_h",
+    "base": [
+     0,
+     0,
+     "port_top - port_flange_t - chamfer_h"
+    ],
+    "operation": "join",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "FlangeChamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "port_flange_d",
+    "height": "port_flange_t",
+    "base": [
+     0,
+     0,
+     "port_top - port_flange_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "PortFlange"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "collar_od",
+    "height": "lip_h + minimum_structural_overlap",
+    "base": [
+     0,
+     0,
+     "port_top - minimum_structural_overlap"
+    ],
+    "operation": "join",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Lip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "0",
+    "name": "LandMouth"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(opening_l/2 + off + seam_land_proud)",
+      "-(opening_w/2 + off + seam_land_proud)"
+     ],
+     [
+      "opening_l/2 + off + seam_land_proud",
+      "-(opening_w/2 + off + seam_land_proud)"
+     ],
+     [
+      "opening_l/2 + off + seam_land_proud",
+      "opening_w/2 + off + seam_land_proud"
+     ],
+     [
+      "-(opening_l/2 + off + seam_land_proud)",
+      "opening_w/2 + off + seam_land_proud"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "loft_depth",
+    "name": "LandPort"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": [
+     "(port_d/2 + off + seam_land_proud)*sqrt(2)/2",
+     "-(port_d/2 + off + seam_land_proud)*sqrt(2)/2"
+    ],
+    "end": [
+     "(port_d/2 + off + seam_land_proud)*sqrt(2)/2",
+     "(port_d/2 + off + seam_land_proud)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a1.end",
+    "end": [
+     "-(port_d/2 + off + seam_land_proud)*sqrt(2)/2",
+     "(port_d/2 + off + seam_land_proud)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a2.end",
+    "end": [
+     "-(port_d/2 + off + seam_land_proud)*sqrt(2)/2",
+     "-(port_d/2 + off + seam_land_proud)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a3.end",
+    "end": "a1.start"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "LandMouth"
+     },
+     {
+      "sketch": "LandPort"
+     }
+    ],
+    "name": "SeamLandLoft",
+    "body_name": "Land"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "2*seam_land_half_w",
+    "width": "flange_w",
+    "height": "loft_depth",
+    "center": [
+     0,
+     0,
+     "loft_depth/2"
+    ],
+    "operation": "new",
+    "name": "SeamLandClip",
+    "body_name": "LandClip"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Land",
+    "tools": [
+     "LandClip"
+    ],
+    "operation": "intersect",
+    "name": "SeamLandTrim"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "2*seam_land_half_w",
+    "width": "flange_w",
+    "height": "seam_pad_h",
+    "center": [
+     0,
+     0,
+     "seam_pad_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Land"
+    ],
+    "name": "SeamPad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Shroud",
+    "tools": [
+     "Land"
+    ],
+    "operation": "join",
+    "name": "SeamLandJoin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-1 mm",
+    "name": "MouthInner"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(opening_l/2)",
+      "-(opening_w/2)"
+     ],
+     [
+      "opening_l/2",
+      "-(opening_w/2)"
+     ],
+     [
+      "opening_l/2",
+      "opening_w/2"
+     ],
+     [
+      "-(opening_l/2)",
+      "opening_w/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "loft_depth",
+    "name": "PortInner"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": [
+     "(port_d/2)*sqrt(2)/2",
+     "-(port_d/2)*sqrt(2)/2"
+    ],
+    "end": [
+     "(port_d/2)*sqrt(2)/2",
+     "(port_d/2)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a1.end",
+    "end": [
+     "-(port_d/2)*sqrt(2)/2",
+     "(port_d/2)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a2.end",
+    "end": [
+     "-(port_d/2)*sqrt(2)/2",
+     "-(port_d/2)*sqrt(2)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "start": "a3.end",
+    "end": "a1.start"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "MouthInner"
+     },
+     {
+      "sketch": "PortInner"
+     }
+    ],
+    "name": "AirwayLoft",
+    "body_name": "Airway"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "port_d",
+    "height": "collar_len + lip_h + 2 mm",
+    "base": [
+     0,
+     0,
+     "loft_depth - 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Airway"
+    ],
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Shroud",
+    "tools": [
+     "Airway"
+    ],
+    "operation": "cut",
+    "name": "AirwayCut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x1",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x2",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x3",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x1",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x2",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_x3",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x1",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x2",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x3",
+     "1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x1",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x2",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_x3",
+     "-1*screw_y",
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "1*screw_xe",
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "flange_t + 2 mm",
+    "base": [
+     "-1*screw_xe",
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "ScrewHole14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "magnet_d",
+    "height": "magnet_depth + 1 mm",
+    "base": [
+     "magnet_circle_d/2*cos(magnet_start)",
+     "magnet_circle_d/2*sin(magnet_start)",
+     "port_top - magnet_depth"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "PortMagnet"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "PortMagnet"
+    ],
+    "axis": "Z",
+    "count": "magnet_count",
+    "name": "PortMagnets"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "1*pin_y1",
+     "pin_z1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin1P"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "-1*pin_y1",
+     "pin_z1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin1N"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "1*pin_y2",
+     "pin_mid_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin2P"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "-1*pin_y2",
+     "pin_mid_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin2N"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "1*pin_y3",
+     "pin_z3"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin3P"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "2*pin_depth",
+    "axis": "X",
+    "base": [
+     "-pin_depth",
+     "-1*pin_y3",
+     "pin_z3"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Shroud"
+    ],
+    "name": "Pin3N"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "port_flange_d",
+    "height": "hose_flange_t",
+    "base": [
+     0,
+     0,
+     "port_top"
+    ],
+    "operation": "new",
+    "body_name": "HoseFlange",
+    "name": "HoseDisc"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "cuff_od_base/2",
+    "top_radius": "cuff_od_tip/2",
+    "height": "cuff_len + minimum_structural_overlap",
+    "base": [
+     0,
+     0,
+     "port_top + hose_flange_t - minimum_structural_overlap"
+    ],
+    "operation": "join",
+    "targets": [
+     "HoseFlange"
+    ],
+    "name": "Cuff"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "recess_d",
+    "height": "recess_depth + 1 mm",
+    "base": [
+     0,
+     0,
+     "port_top - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "HoseFlange"
+    ],
+    "name": "LipRecess"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "recess_d/2",
+    "top_radius": "cuff_bore/2",
+    "height": "(recess_d - cuff_bore)/2",
+    "base": [
+     0,
+     0,
+     "port_top + recess_depth"
+    ],
+    "operation": "cut",
+    "targets": [
+     "HoseFlange"
+    ],
+    "name": "RecessCeilingCone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cuff_bore",
+    "height": "hose_flange_t + cuff_len + 2 mm",
+    "base": [
+     0,
+     0,
+     "port_top - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "HoseFlange"
+    ],
+    "name": "CuffBore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "magnet_d",
+    "height": "magnet_depth + 1 mm",
+    "base": [
+     "magnet_circle_d/2*cos(magnet_start)",
+     "magnet_circle_d/2*sin(magnet_start)",
+     "port_top - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "HoseFlange"
+    ],
+    "name": "HoseMagnet"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "HoseMagnet"
+    ],
+    "axis": "Z",
+    "count": "magnet_count",
+    "name": "HoseMagnets"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Shroud"
+    ],
+    "copy": true,
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "body_name": "FitCouponShroudPort",
+    "name": "PortCouponCopy"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "port_top - coupon_port_keep",
+    "name": "PortWedgeSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*0)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*0)"
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*0.5)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*0.5)"
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*1)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*1)"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "coupon_port_keep + lip_h",
+    "operation": "new",
+    "name": "PortWedge",
+    "body_name": "PortWedge"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "FitCouponShroudPort",
+    "tools": [
+     "PortWedge"
+    ],
+    "operation": "intersect",
+    "name": "PortCouponTrim"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "FitCouponShroudPort"
+    ],
+    "translate": [
+     "coupon_park_x",
+     0,
+     "-(port_top - coupon_port_keep)"
+    ],
+    "name": "PortCouponPark"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "HoseFlange"
+    ],
+    "copy": true,
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "body_name": "FitCouponHose",
+    "name": "HoseCouponCopy"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "port_top",
+    "name": "HoseWedgeSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*0)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*0)"
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*0.5)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*0.5)"
+     ],
+     [
+      "(port_flange_d/2 + 8 mm)*cos(90 deg + coupon_sector*1)",
+      "(port_flange_d/2 + 8 mm)*sin(90 deg + coupon_sector*1)"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hose_flange_t + minimum_wall_thickness",
+    "operation": "new",
+    "name": "HoseWedge",
+    "body_name": "HoseWedge"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "FitCouponHose",
+    "tools": [
+     "HoseWedge"
+    ],
+    "operation": "intersect",
+    "name": "HoseCouponTrim"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "FitCouponHose"
+    ],
+    "translate": [
+     "coupon_park_x",
+     "port_flange_d",
+     "-port_top"
+    ],
+    "name": "HoseCouponPark"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "HoseFlange"
+    ],
+    "copy": true,
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "body_name": "FitCouponCuffRing",
+    "name": "CuffCouponCopy"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "port_flange_d",
+    "height": "cuff_coupon_len",
+    "base": [
+     0,
+     0,
+     "port_top + hose_flange_t"
+    ],
+    "operation": "new",
+    "body_name": "CuffWindow",
+    "name": "CuffWindow"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "FitCouponCuffRing",
+    "tools": [
+     "CuffWindow"
+    ],
+    "operation": "intersect",
+    "name": "CuffCouponTrim"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "FitCouponCuffRing"
+    ],
+    "translate": [
+     "coupon_park_x",
+     "-port_flange_d",
+     "-(port_top + hose_flange_t)"
+    ],
+    "name": "CuffCouponPark"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Shroud",
+    "plane": "YZ",
+    "name": "SeamSplit"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "opening_l + 2*mockup_margin",
+    "width": "opening_w + 2*mockup_margin",
+    "height": "1 mm",
+    "center": [
+     0,
+     0,
+     "-0.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "SawPanelMockup",
+    "name": "SawPanel"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "opening_l",
+    "width": "opening_w",
+    "height": "3 mm",
+    "center": [
+     0,
+     0,
+     "-0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SawPanelMockup"
+    ],
+    "name": "SawPanelHole"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Shroud (1)",
+    "name": "shroud_half_a"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Shroud",
+    "name": "shroud_half_b"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "HoseFlange",
+    "name": "hose_flange"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "FitCouponShroudPort",
+    "name": "fit_coupon_shroud_port"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "FitCouponHose",
+    "name": "fit_coupon_hose"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "FitCouponCuffRing",
+    "name": "fit_coupon_cuff_ring"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "SawPanelMockup",
+    "name": "saw_panel_mockup"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "hose_flange",
+    "point": [
+     0,
+     -70,
+     195
+    ]
+   }
+  }
+ ]
+}

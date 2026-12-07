@@ -12,7 +12,7 @@ cut faces on the bed, preserved major interfaces and an installable joint scheme
 Read the [split/reassembly](how_to_design_split_print_parts_and_verify_reassembly.md),
 [product decomposition](how_to_define_and_verify_canonical_product_decomposition.md),
 [orientation](how_to_verify_print_orientation_supports_and_build_volume.md), and
-[structural joins](how_to_design_and_verify_structural_openscad_joins.md) workflows.
+[structural joins](how_to_design_and_verify_structural_cad_joins.md) workflows.
 For gravity-seated seams use the [dovetail protocol](../references/engineering/joints/gravity_seated_dovetails.md).
 Have an approved scope, preserved source, usable printer XYZ limits and declared
 provisional margins where brim, material or profile details are not yet known.
@@ -74,12 +74,12 @@ provisional margins where brim, material or profile details are not yet known.
     assembly review for production blockout/detail/release gates. Review exact
     installed STLs/PNGs, section joins and inspect slicer layers; use coupons.
     Label design-local diagnostic exports as intermediate references, not complete
-    printable releases. Preserve source/import dependency hashes beyond SCAD text.
+    printable releases. Preserve source/import dependency hashes beyond the command script.
 13. Keep one unambiguous current output under `output/<design>/`. Remove superseded
     candidates through an authorized exact-file cleanup after checking current
     dependencies. Preserve originals and immutable revisions. Update links/counts,
     audit the exact flat file set and retain history in plans/journal, not competing
-    current candidates. Remove staging and temporary SCAD before completion.
+    current candidates. Remove staging and temporary probe files before completion.
 
 ## Verification
 
@@ -90,7 +90,7 @@ path. Validate reassembly, source/config/artifact hashes, exact artifact counts 
 assembly review provenance. Keep mathematical impossibility proofs distinct from
 failed sampled trials, and geometric fit distinct from fabrication readiness.
 
-Follow the [manifest build workflow](how_to_build_install_and_audit_manifest_driven_openscad_designs.md)
+Follow the [manifest build workflow](how_to_build_install_and_audit_solidcraft_designs.md)
 for production outputs.
 
 ## Plan Binding

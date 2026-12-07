@@ -99,6 +99,15 @@ Key: `[ ]` pending task, `[x]` completed task, `[?]` needs validation, `[-]` clo
   An STL scan for downward faces flatter than 45 degrees above the bed now finds only the Ø5.2 magnet-pocket and Ø2 pin-hole
   bridges on every printable part. `rev_0001` remains a mutable, unpublished candidate, so it was rebuilt in place.
 
+- SolidCraft switch (2026-12-07, plan `plans/current/2026-12-07-14-40-00_switch-cad-pipeline-to-solidcraft.md`):
+  - The design was remodelled in SolidCraft as `rev_0002`: `src/dust_shroud.json`, `configs/rev_0002.json`, and new-schema
+    `parts.json` and `assembly.json`. The OpenSCAD sources and `configs/rev_0001.json` were removed; they stay in Git history.
+  - Geometry differences: loft depth 160 -> 165 mm and a ruled rectangle-to-circle loft (corner overhang 43.97 degrees),
+    port face at z = 195, and the hose coupon 11 -> 14 mm tall to drop a 0.6 mm knife edge.
+  - The complete build and audit pass: 7 STL, 54 PNG, 1 3MF, 21 parameter checks, shells, overhang allowances and
+    sampled walls. Items 1.x, 3.x and 4.x above carry over to `rev_0002` as executed. Items 2.3 and 6 remain `[?]`
+    pending the coupon prints, which now come from the `rev_0002` STLs.
+
 ## Open decisions to confirm at approval
 
 - Screw holes Ø4.5 mm suit #8 / 4.2 mm self-tapping screws with pan heads. Give a different screw size or ask for countersinks if needed.

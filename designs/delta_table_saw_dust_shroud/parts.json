@@ -1,12 +1,155 @@
 {
-  "schema_version": 1,
-  "parts": [
-    {"part_id": 1, "name": "shroud_half_a"},
-    {"part_id": 2, "name": "shroud_half_b"},
-    {"part_id": 3, "name": "hose_flange"},
-    {"part_id": 4, "name": "fit_coupon_shroud_port"},
-    {"part_id": 5, "name": "fit_coupon_hose"},
-    {"part_id": 6, "name": "fit_coupon_cuff_ring"},
-    {"part_id": 7, "name": "saw_panel_mockup"}
+ "schema": "solidcraft-parts/1",
+ "design": "delta_table_saw_dust_shroud",
+ "source": "src/dust_shroud.json",
+ "printer": {
+  "name": "Bambu Lab P1S",
+  "build_volume_mm": [
+   256,
+   256,
+   256
   ]
+ },
+ "parts": [
+  {
+   "id": 1,
+   "name": "shroud_half_a",
+   "role": "printable",
+   "thickness_min": 3.0,
+   "overhang_allow_mm2": 100,
+   "overhang_note": "six half pin holes (2 mm horizontal bridges)"
+  },
+  {
+   "id": 2,
+   "name": "shroud_half_b",
+   "role": "printable",
+   "thickness_min": 3.0,
+   "overhang_allow_mm2": 100,
+   "overhang_note": "six half pin holes (2 mm horizontal bridges)"
+  },
+  {
+   "id": 3,
+   "name": "hose_flange",
+   "role": "printable",
+   "thickness_min": 2.2,
+   "overhang_allow_mm2": 300,
+   "overhang_note": "12 magnet-pocket ceilings (5.2 mm bridges)",
+   "thickness_note": "thinnest samples sit on magnet-pocket rims and read the 2.2 mm pocket depth; walls are 3 mm or more by the parameter checks"
+  },
+  {
+   "id": 4,
+   "name": "fit_coupon_shroud_port",
+   "role": "coupon",
+   "thickness_min": 2.2,
+   "overhang_allow_mm2": 30,
+   "overhang_note": "one half pin hole",
+   "thickness_note": "pocket-rim samples read the 2.2 mm pocket depth"
+  },
+  {
+   "id": 5,
+   "name": "fit_coupon_hose",
+   "role": "coupon",
+   "thickness_min": 2.2,
+   "overhang_allow_mm2": 60,
+   "overhang_note": "two magnet-pocket ceilings",
+   "thickness_note": "pocket-rim samples read the 2.2 mm pocket depth"
+  },
+  {
+   "id": 6,
+   "name": "fit_coupon_cuff_ring",
+   "role": "coupon",
+   "thickness_min": 3.0
+  },
+  {
+   "id": 7,
+   "name": "saw_panel_mockup",
+   "role": "reference"
+  }
+ ],
+ "checks": [
+  {
+   "name": "overlap_at_least_wall",
+   "expr": "minimum_structural_overlap >= minimum_wall_thickness"
+  },
+  {
+   "name": "loft_wall",
+   "expr": "wall >= minimum_wall_thickness"
+  },
+  {
+   "name": "saw_flange_thickness",
+   "expr": "flange_t >= minimum_wall_thickness"
+  },
+  {
+   "name": "screw_to_opening_ligament",
+   "expr": "screw_inset - screw_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "screw_to_flange_edge_ligament",
+   "expr": "flange_margin - screw_inset - screw_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "screw_clear_of_seam_land",
+   "expr": "screw_x1 - screw_d/2 >= seam_land_half_w + minimum_wall_thickness"
+  },
+  {
+   "name": "screw_spacing",
+   "expr": "screw_x2 - screw_x1 >= screw_d + minimum_wall_thickness and screw_x3 - screw_x2 >= screw_d + minimum_wall_thickness"
+  },
+  {
+   "name": "corner_overhang_45",
+   "expr": "atand(run / loft_depth) <= 45"
+  },
+  {
+   "name": "port_pocket_floor",
+   "expr": "port_flange_t - magnet_depth >= minimum_wall_thickness"
+  },
+  {
+   "name": "hose_pocket_floor",
+   "expr": "hose_flange_t - magnet_depth >= minimum_wall_thickness"
+  },
+  {
+   "name": "pocket_to_flange_edge",
+   "expr": "port_flange_d/2 - magnet_circle_d/2 - magnet_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "pocket_to_recess",
+   "expr": "magnet_circle_d/2 - magnet_d/2 - recess_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "pocket_off_seam",
+   "expr": "magnet_circle_d/2 * sind(magnet_start) - magnet_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "pin_inside_seam_land",
+   "expr": "pin_depth + minimum_wall_thickness <= seam_land_half_w"
+  },
+  {
+   "name": "pin1_in_pad",
+   "expr": "seam_pad_h - pin_z1 - pin_d/2 >= minimum_wall_thickness and pin_z1 - pin_d/2 >= minimum_wall_thickness and pin_y1 - pin_d/2 - opening_w/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "pin2_in_land",
+   "expr": "(off + seam_land_proud)/2 - pin_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "pin3_to_bore",
+   "expr": "pin_y3 - pin_d/2 - port_d/2 >= minimum_wall_thickness"
+  },
+  {
+   "name": "collar_overlap",
+   "expr": "minimum_structural_overlap >= minimum_wall_thickness"
+  },
+  {
+   "name": "hose_recess_and_cone_fit_disc",
+   "expr": "recess_depth + (recess_d - cuff_bore)/2 <= hose_flange_t"
+  },
+  {
+   "name": "cuff_overlap",
+   "expr": "minimum_structural_overlap <= hose_flange_t - recess_depth"
+  },
+  {
+   "name": "lip_fits_recess",
+   "expr": "recess_d > collar_od and recess_depth > lip_h"
+  }
+ ]
 }
