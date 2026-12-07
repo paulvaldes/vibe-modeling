@@ -2,7 +2,7 @@
 plan_id: 2026-12-05-17-08-35_prune-upstream-designs-and-organize-output
 title: Prune Upstream Designs and Organize Build Output into Subfolders
 summary: Remove the original repository's designs, keeping only delta_table_saw_dust_shroud and p40_blower_shroud, and change the build pipeline and rules so each output directory is organized into stl/, renders/<part>/, and assembly/ subfolders.
-status: current
+status: past
 created_at: 2026-12-05-17-08-35
 ---
 

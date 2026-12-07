@@ -2,6 +2,7 @@
 
 Format: `created_at | path | title | summary`
 
+2026-12-05-17-08-35 | plans/past/2026-12-05-17-08-35_prune-upstream-designs-and-organize-output.md | Prune Upstream Designs and Organize Build Output into Subfolders | Remove the original repository's designs, keeping only delta_table_saw_dust_shroud and p40_blower_shroud, and change the build pipeline and rules so each output directory is organized into stl/, renders/<part>/, and assembly/ subfolders.
 2026-10-18-22-35-09 | plans/past/2026-10-18-22-35-09_cicero-datacenter-definition.md | Define the Cicero datacenter design | Import the licensed full-size reference and document canonical negatives and void-aware joinery requirements.
 2026-10-16-21-00-00 | plans/past/2026-10-16-21-00-00_gravity-dovetails-and-flat-bed-slicing.md | Document gravity-seated dovetails and flat-bed slicing | Establish reusable joint and slicing workflows and map Cicero seam ownership before production geometry.
 2026-10-16-20-00-00 | plans/past/2026-10-16-20-00-00_cicero-artifact-cleanup.md | Remove superseded Cicero artifacts | Keep only current reference outputs and original imports, and synchronize documentation.
